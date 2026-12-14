@@ -1,7 +1,9 @@
-
 fastapi
 uvicorn[standard]
 pydantic
 sqlalchemy
 psycopg[binary]
 python-dotenv
+httpx
+alembic
+openai
