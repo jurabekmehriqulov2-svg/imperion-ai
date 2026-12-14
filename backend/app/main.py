@@ -11,11 +11,15 @@ from app.routers import (
     finance,
     analytics,
     audit,
+    commands,
+    accounts,
+    departments,
+    admin,
 )
 
 app = FastAPI(
     title="IMPERION AI",
-    version="0.2.0",
+    version="0.3.0",
     description="IMPERION AI markaziy boshqaruv tizimi",
 )
 
@@ -27,6 +31,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# API modullarini ulash
 app.include_router(company.router)
 app.include_router(agents.router)
 app.include_router(tasks.router)
@@ -36,6 +41,10 @@ app.include_router(publications.router)
 app.include_router(finance.router)
 app.include_router(analytics.router)
 app.include_router(audit.router)
+app.include_router(commands.router)
+app.include_router(accounts.router)
+app.include_router(departments.router)
+app.include_router(admin.router)
 
 
 @app.get("/")
