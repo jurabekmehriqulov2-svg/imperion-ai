@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from app.services.command_router import analyze_command
+from app.services.ai_brain import imperion_brain
 
 router = APIRouter(
     prefix="/api/v1/commands",
@@ -15,14 +15,11 @@ class CommandRequest(BaseModel):
 
 @router.post("/preview")
 def preview_command(command: CommandRequest):
-    result = analyze_command(command.text)
+    result = imperion_brain.process_command(command.text)
 
     return {
-        "buyruq": command.text,
-        "holat": "tahlil_qilindi",
-        "bolim": result.department,
-        "vazifa": result.action,
-        "tasdiq_talab_qilinadi": result.requires_approval,
-        "izoh": result.message,
+        "holat": "buyruq_tahlil_qilindi",
+        "natija": result,
+        "tasdiq_talab_qilinadi": True,
         "avtomatik_nashr": False,
     }
