@@ -1,4 +1,6 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
+
+from app.services.agent_registry import list_agents, get_agent
 
 router = APIRouter(
     prefix="/api/v1/agents",
@@ -7,21 +9,40 @@ router = APIRouter(
 
 
 @router.get("/")
-def list_agents():
+def agents_list(department: str | None = None):
+    agents = list_agents(department)
+
     return {
-        "jami_rejalashtirilgan": 112,
-        "instagram_jamoalari": 4,
-        "youtube_jamoalari": 4,
-        "markaziy_xodimlar": 12,
-        "xodimlar": [],
-        "izoh": "AI xodimlar ro'yxati keyingi bosqichda bazadan yuklanadi."
+        "jami": len(agents),
+        "xodimlar": [
+            {
+                "employee_id": agent.employee_id,
+                "first_name": agent.first_name,
+                "last_name": agent.last_name,
+                "role": agent.role,
+                "department": agent.department,
+                "status": agent.status,
+            }
+            for agent in agents
+        ],
     }
 
 
-@router.get("/{agent_id}")
-def get_agent(agent_id: str):
+@router.get("/{employee_id}")
+def agent_detail(employee_id: str):
+    agent = get_agent(employee_id)
+
+    if agent is None:
+        raise HTTPException(
+            status_code=404,
+            detail="AI xodim topilmadi",
+        )
+
     return {
-        "xodim_id": agent_id,
-        "holat": "hali_yaratilmagan",
-        "izoh": "Xodim profili ma'lumotlar bazasi ulangandan keyin ochiladi."
+        "employee_id": agent.employee_id,
+        "first_name": agent.first_name,
+        "last_name": agent.last_name,
+        "role": agent.role,
+        "department": agent.department,
+        "status": agent.status,
     }
