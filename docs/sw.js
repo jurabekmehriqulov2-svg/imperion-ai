@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "imperion-ai-v4-multifloor";
+const CACHE_NAME = "imperion-headquarters-v5";
 
 const FILES_TO_CACHE = [
   "./",
