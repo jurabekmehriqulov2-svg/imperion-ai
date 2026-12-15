@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -25,13 +27,21 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# CORS — hozircha ishlab chiqish muhiti uchun
+# Productionda faqat ruxsat etilgan frontend manzillariga javob berish.
+_allowed_origins = [
+    item.strip()
+    for item in os.getenv(
+        "CORS_ORIGINS",
+        "https://jurabekmehriqulov2-svg.github.io,http://localhost:3000"
+    ).split(",")
+    if item.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_allowed_origins,
     allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "X-Imperion-Token"],
 )
 
 
