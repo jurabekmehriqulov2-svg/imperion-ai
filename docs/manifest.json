@@ -1,8 +1,7 @@
-
 {
   "name": "IMPERION AI",
   "short_name": "IMPERION",
-  "description": "IMPERION AI mobil boshqaruv tizimi",
+  "description": "IMPERION AI kompaniya boshqaruv paneli",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
