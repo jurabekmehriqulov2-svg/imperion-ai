@@ -35,13 +35,13 @@ a.back{color:var(--gold2);text-decoration:none;font-size:11px;display:block;marg
 <body>
 <div id="scene"></div>
 
-<button class="walk-toggle" id="walkToggle">🚶 Yurish rejimi</button>
+<button class="walk-toggle" id="walkToggle">🚶 Tashqaridan kirish</button>
 <div class="joystick" id="joystick" aria-label="Yurish boshqaruvi"><div class="joy-knob" id="joyKnob"></div></div>
-<div class="walk-tip" id="walkTip">Chap joystick — uch qavat bo‘ylab yurish · Ekranni suring — shahar va ofisga qarash · WASD — kompyuterda</div>
+<div class="walk-tip" id="walkTip">Joystick — yuring · Ekranni suring — atrofga qarang · Lift tugmalari — qavat tanlash · WASD — kompyuterda</div>
 
 <div class="loading" id="loading"><div><strong>IMPERION AI</strong><small>Luxury 3D ofis yuklanmoqda…<br>Internet aloqasi talab qilinadi.</small></div></div>
-<header class="top"><a class="backtop" href="./index.html" aria-label="Orqaga">← <span>Orqaga</span></a><div><div class="brand">IMPERION <span>AI</span></div><div class="sub">MULTI-FLOOR HEADQUARTERS · 3 LEVELS</div></div><div class="live">● 3D MUHIT</div></header>
-<aside class="hud"><div class="eyebrow">BOSH QAROR MARKAZI</div><h1 id="roomTitle">Bosh ofis</h1><p id="roomDesc">Shaharning yorug‘ panoramasi ustidagi osmono‘par binoning eng yuqori qavatida joylashgan bosh qarorgoh.</p><div class="metrics"><div class="metric"><b>112</b><small>REJADAGI AI</small></div><div class="metric"><b>08</b><small>JAMOA</small></div></div></aside>
+<header class="top"><a class="backtop" href="./index.html" aria-label="Orqaga">← <span>Orqaga</span></a><div><div class="brand">IMPERION <span>AI</span></div><div class="sub">IMPERION AI TOWER · MAIN ENTRANCE · 3 LEVELS</div></div><div class="live">● 3D MUHIT</div></header>
+<aside class="hud"><div class="eyebrow">BOSH QAROR MARKAZI</div><h1 id="roomTitle">Bosh ofis</h1><p id="roomDesc">Direktor tashqi maydondan asosiy eshik orqali kiradi, qabulxona va liftlardan foydalanib bo‘limlarni shaxsan tekshiradi.</p><div class="metrics"><div class="metric"><b>112</b><small>REJADAGI AI</small></div><div class="metric"><b>08</b><small>JAMOA</small></div></div></aside>
 <div class="levels" id="levels"><button class="active" data-floor="0">1-qavat</button><button data-floor="1">2-qavat</button><button data-floor="2">3-qavat</button></div>
 <div class="right">
 <button class="tool" id="homeView"><span>⌂</span> Umumiy ko‘rinish</button>
@@ -62,10 +62,10 @@ import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 const loading=document.getElementById("loading");
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9d4ef);scene.fog=new THREE.Fog(0xd6e9f2,58,145);
-const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,220);camera.position.set(58,42,68);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,220);camera.position.set(66,38,88);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.getElementById("scene").appendChild(renderer.domElement);
 
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=9;controls.maxDistance=110;controls.maxPolarAngle=Math.PI/2.05;controls.target.set(0,7,0);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=9;controls.maxDistance=110;controls.maxPolarAngle=Math.PI/2.05;controls.target.set(0,7,13);
 
 // First-person walking mode for iPhone and desktop.
 let walkMode=false, yaw=0, pitch=-0.06, joyX=0, joyY=0, currentFloor=0;
@@ -93,10 +93,9 @@ function setWalkMode(on){
   walkTip.classList.toggle("show",on);
   document.querySelectorAll(".right,.bottom,.hud").forEach(el=>el.style.opacity=on?".45":"1");
   if(on){
-    const dir=controls.target.clone().sub(camera.position);
-    yaw=Math.atan2(dir.x,-dir.z);
-    pitch=Math.atan2(dir.y,Math.sqrt(dir.x*dir.x+dir.z*dir.z));
-    camera.position.y=[1.7,8.2,14.7][currentFloor];
+    // Director starts in the forecourt, facing the building entrance.
+    camera.position.set(0,1.7,43); currentFloor=0; yaw=0; pitch=-0.02;
+    document.querySelectorAll("#levels button").forEach(b=>b.classList.toggle("active",Number(b.dataset.floor)===0));
     syncWalkLook();
   }else{
     controls.target.copy(camera.position).add(new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw)).multiplyScalar(5));
@@ -139,11 +138,11 @@ function updateWalk(delta){
   if(keys.w||keys.arrowup)f+=1;if(keys.s||keys.arrowdown)f-=1;
   if(keys.d||keys.arrowright)s+=1;if(keys.a||keys.arrowleft)s-=1;
   const mag=Math.hypot(f,s);if(mag>1){f/=mag;s/=mag}
-  const speed=4.0*delta;
+  const speed=5.0*delta;
   const dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*speed;
   const dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*speed;
   camera.position.x=Math.max(-29.5,Math.min(29.5,camera.position.x+dx));
-  camera.position.z=Math.max(-19.5,Math.min(19.5,camera.position.z+dz));
+  camera.position.z=Math.max(-47,Math.min(19.5,camera.position.z+dz));
   camera.position.y=[1.7,8.2,14.7][currentFloor];
   syncWalkLook();
 }
@@ -164,6 +163,32 @@ const suitMats=[0x26384b,0x34343b,0x4b3c31,0x1e4945,0x554052].map(c=>new THREE.M
 function box(w,h,d,mat,x,y,z,meta={}){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(meta.name)m.userData.name=meta.name;if(meta.desc)m.userData.desc=meta.desc;return m}
 function cylinder(r1,r2,h,mat,x,y,z,n=24){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,n),mat);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
 function label(text,x,y,z,w=5){const c=document.createElement('canvas');c.width=768;c.height=180;const g=c.getContext('2d');g.fillStyle='#f1d7a2';g.font='bold 64px Arial';g.textAlign='center';g.fillText(text,384,82);g.fillStyle='#d5e0e6';g.font='30px Arial';g.fillText('IMPERION AI  ·  HEADQUARTERS',384,132);const t=new THREE.CanvasTexture(c);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true}));sp.scale.set(w,1.1,1);sp.position.set(x,y,z);sp.userData={name:text,desc:text+' — alohida ish bo‘limi.'};scene.add(sp)}
+// IMPERION AI TOWER: exterior forecourt, approach, entrance canopy and reception threshold.
+const plazaMat=new THREE.MeshStandardMaterial({color:0xb9c4ca,roughness:.78});
+const facadeMat=new THREE.MeshPhysicalMaterial({color:0x7896a7,metalness:.28,roughness:.16,transparent:true,opacity:.34,transmission:.42,thickness:.3});
+const concrete=new THREE.MeshStandardMaterial({color:0x353b43,roughness:.8});
+const towerBase=box(70,1.1,50,concrete,0,-1.05,0,{name:'IMPERION AI TOWER',desc:'Kompaniyaning asosiy bosh qarorgohi. Asosiy kirish old maydon orqali.'});
+box(90,.45,44,plazaMat,0,-.55,43);
+// Approach path with stone bands and gold guide lines.
+for(let z=24;z<61;z+=5)box(16,.045,.12,goldDark,0,-.30,z);
+box(.12,.05,38,gold, -7.5,-.27,42);box(.12,.05,38,gold,7.5,-.27,42);
+// Tower's visible front elevation and illuminated crown sign.
+box(70,.45,1.1,dark,0,18.5,22.7);
+for(let x=-32;x<=32;x+=8){box(.16,19,.22,goldDark,x,9.1,22.2)}
+box(22,4,.5,dark,0,17.2,23.0,{name:'IMPERION AI',desc:'Bosh qarorgohning asosiy kirish peshtoqi.'});
+label('IMPERION AI',0,17.25,23.32,15);
+// Grand entrance canopy and pillars; central opening remains clear for walking inside.
+box(22,.5,8,dark,0,10.2,27);
+box(22,.12,8,gold,0,10.48,27);
+for(const x of [-10,10]){box(.7,9,.7,cream,x,5.2,29);box(1.1,.22,1.1,gold,x,9.7,29)}
+// Entrance glass doors, side panels and reception vestibule.
+for(const x of [-5.5,5.5])box(.12,5,.2,gold,x,2.5,21.9);
+for(const x of [-2.7,2.7])box(2.5,4.7,.12,facadeMat,x,2.45,22.0);
+box(.12,4.7,.16,gold,0,2.45,22.0);
+box(12,.18,5,marble,0,.05,24.5);
+box(8,1.1,2.2,dark,0,.65,16.5,{name:'RECEPTION',desc:'Asosiy qabulxona. Direktor va mehmonlar shu kirishdan binoga kiradi.'});
+box(7.7,.08,2,gold,0,1.23,16.5);
+label('RECEPTION',0,2.2,15.4,6);
 // 3 connected floors with a large central atrium and open circulation galleries.
 const floorYs=[0,6.5,13];
 for(let f=0;f<3;f++){
@@ -211,6 +236,8 @@ for(let f=0;f<3;f++){const y=floorYs[f];for(const [x,z] of [[-13,-17],[13,-17],[
 // City skyline visible through panoramic glazing.
 const cityMats=[0x8fa8b8,0x6e899d,0xc4d1d7,0x7895a8,0xa9bdc8].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.8}));
 const winMat=new THREE.MeshBasicMaterial({color:0xdff3ff});
+// Nearby high-rise skyline around the headquarters entrance.
+for(let i=0;i<24;i++){const x=-100+i*8.7,h=18+(i*13%43),z=67+(i%3)*13;box(5.5,h,6,cityMats[i%cityMats.length],x,h/2-.5,z);for(let yy=4;yy<h-2;yy+=3)box(4.5,.08,.08,winMat,x,yy,z-3.04)}
 for(let i=0;i<100;i++){const h=10+(i*17%36),x=-90+(i*23.7%180),z=-58-(i%5)*5;const b=new THREE.Mesh(new THREE.BoxGeometry(3+(i%3),h,3.4),cityMats[i%cityMats.length]);b.position.set(x,-2-h/2,z);scene.add(b);for(let yy=0;yy<h-1;yy+=2.2){const w=new THREE.Mesh(new THREE.BoxGeometry(2,.06,.035),winMat);w.position.set(x,-2-h+yy,z+1.72);scene.add(w)}}
 const sun=new THREE.Mesh(new THREE.SphereGeometry(4,24,18),new THREE.MeshBasicMaterial({color:0xffe8bb}));sun.position.set(-45,32,-68);scene.add(sun);
 // More natural human proportions: tailored clothing, neck, ears, facial planes, hair, eyes and shoes.

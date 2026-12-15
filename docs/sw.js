@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "imperion-headquarters-v5";
+const CACHE_NAME = "imperion-headquarters-v6";
 
 const FILES_TO_CACHE = [
   "./",
