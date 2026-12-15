@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="IMPERION AI — sun'iy intellekt asosidagi kompaniya boshqaruv tizimi">
+  <link rel="manifest" href="./manifest.json">
+  <title>IMPERION AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #090d18;
+      --panel: #111827;
+      --panel2: #172235;
+      --border: #263449;
+      --text: #f4f7fb;
+      --muted: #91a0b5;
+      --accent: #9b8cff;
+      --green: #37d6a0;
+      --red: #ff7185;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .topbar {
+      padding: 22px 18px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(9,13,24,.96);
+      z-index: 10;
+      backdrop-filter: blur(15px);
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .status {
+      color: var(--green);
+      font-size: 11px;
+      border: 1px solid rgba(55,214,160,.3);
+      background: rgba(55,214,160,.08);
+      padding: 7px 10px;
+      border-radius: 20px;
+    }
+
+    main {
+      max-width: 760px;
+      margin: auto;
+      padding: 20px 16px;
+    }
+
+    .welcome {
+      margin: 10px 0 22px;
+    }
+
+    .welcome small {
+      color: var(--muted);
+    }
+
+    .welcome h1 {
+      font-size: 27px;
+      margin-top: 7px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 750;
+      margin: 25px 0 13px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .stat, .panel, .team, .task {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .stat {
+      padding: 17px;
+    }
+
+    .stat .number {
+      font-size: 27px;
+      font-weight: 850;
+      margin: 10px 0 5px;
+    }
+
+    .stat p, .stat small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat .symbol {
+      font-size: 20px;
+    }
+
+    .panel {
+      padding: 17px;
+      margin-top: 12px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .progress {
+      height: 7px;
+      background: #263449;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 13px 0 8px;
+    }
+
+    .progress div {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 10px;
+    }
+
+    .team-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .team {
+      padding: 14px;
+    }
+
+    .team .emoji {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .team strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .team small {
+      color: var(--muted);
+      font-size: 11px;
+      display: block;
+      margin-top: 6px;
+    }
+
+    .field {
+      width: 100%;
+      padding: 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+      outline: none;
+      margin: 9px 0;
+    }
+
+    .field:focus {
+      border-color: var(--accent);
+    }
+
+    .primary {
+      border: 0;
+      background: var(--accent);
+      color: #090d18;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 11px;
+      width: 100%;
+      margin-top: 7px;
+    }
+
+    .task {
+      padding: 13px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .task strong {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .task small {
+      display: block;
+      color: var(--muted);
+      margin-top: 5px;
+      font-size: 11px;
+    }
+
+    .delete {
+      background: rgba(255,113,133,.12);
+      color: var(--red);
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      flex-shrink: 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 12px 16px;
+      background: var(--bg);
+      position: sticky;
+      top: 65px;
+      z-index: 9;
+      scrollbar-width: none;
+    }
+
+    .tabs button {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--panel);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 12px;
+    }
+
+    .tabs button.active {
+      color: var(--text);
+      background: #282344;
+      border-color: var(--accent);
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .brain {
+      border: 1px solid rgba(155,140,255,.4);
+      background: linear-gradient(145deg, #17152d, #111827);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .brain h2 {
+      margin-bottom: 8px;
+    }
+
+    .brain .hint {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .response {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-top: 15px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      min-height: 55px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .notice {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
+    .bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 13px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 10px;
+      background: rgba(9,13,24,.96);
+      border-top: 1px solid var(--border);
+      z-index: 20;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (min-width: 650px) {
+      .stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .team-list {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  
+    .office3d-launch{display:flex;align-items:center;gap:13px;margin:16px 0;padding:16px;border:1px solid rgba(216,181,109,.45);border-radius:16px;background:linear-gradient(120deg,#282116,#111827 72%);color:#f5f1e8;text-decoration:none;box-shadow:0 12px 34px #0004}
+    .office3d-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#d8b56d22;color:#e7c989;font-size:23px}
+    .office3d-copy{display:flex;flex:1;flex-direction:column;gap:5px}.office3d-copy strong{font-size:14px}.office3d-copy small{font-size:11px;color:#a6a9b1}.office3d-arrow{font-size:20px;color:#e7c989}
+
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">IMPERION <span>AI</span></div>
+  <div class="status">● Tizim demo</div>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-page="home">Bosh sahifa</button>
+  <button data-page="employees">Xodimlar</button>
+  <button data-page="tasks">Vazifalar</button>
+  <button data-page="brain">AI Brain</button>
+</nav>
+
+<main>
+
+  <section id="home" class="page active">
+
+    <a class="office3d-launch" href="./office3d.html">
+      <span class="office3d-icon">✦</span>
+      <span class="office3d-copy"><strong>Luxury 3D virtual ofis</strong><small>IMPERION AI qarorgohiga kirish · 3D muhit</small></span>
+      <span class="office3d-arrow">↗</span>
+    </a>
+
+    <div class="welcome">
+      <small>KOMPANIYA BOSHQARUV MARKAZI</small>
+      <h1>Xush kelibsiz!</h1>
+      <p>IMPERION AI — kompaniyangizni yagona tizim orqali boshqarish markazi.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="symbol">🤖</div>
+        <div class="number">112</div>
+        <p>Rejalashtirilgan AI xodimlar</p>
+      </div>
+      <div class="stat">
+        <div class="symbol">🏢</div>
+        <div class="number">8</div>
+        <p>Jamoalar</p>
+      </div>
+      <div class="stat">
+        <div class="symbol">📸</div>
+        <div class="number">4</div>
+        <p>Instagram akkauntlari</p>
+      </div>
+      <div class="stat">
+        <div class="symbol">▶️</div>
+        <div class="number">4</div>
+        <p>YouTube akkauntlari</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">Kompaniya holati</h3>
+    <div class="panel">
+      <strong>IMPERION AI boshqaruv tizimi</strong>
+      <p style="margin-top:8px">Hozirda mobil boshqaruv interfeysi sinov rejimida. Haqiqiy AI xodimlari va platforma integratsiyalari hali ulanmagan.</p>
+      <div class="progress"><div></div></div>
+      <small style="color:var(--muted)">Keyingi bosqich: backend va AI ulanishi</small>
+    </div>
+
+    <h3 class="section-title">Asosiy bo‘limlar</h3>
+    <div class="team-list">
+      <div class="team"><div class="emoji">📱</div><strong>Instagram</strong><small>4 ta akkaunt</small></div>
+      <div class="team"><div class="emoji">🎬</div><strong>YouTube</strong><small>4 ta akkaunt</small></div>
+      <div class="team"><div class="emoji">🧠</div><strong>AI Brain</strong><small>Markaziy boshqaruv</small></div>
+      <div class="team"><div class="emoji">💰</div><strong>Moliya</strong><small>Hisobotlar uchun</small></div>
+    </div>
+  </section>
+
+  <section id="employees" class="page">
+    <div class="welcome">
+      <small>IMPERION AI</small>
+      <h1>AI jamoalar</h1>
+      <p>Kompaniya tarkibida rejalashtirilgan jamoalar.</p>
+    </div>
+
+    <div class="team-list">
+      <div class="team"><div class="emoji">📸</div><strong>Instagram 01</strong><small>12 ta rejalashtirilgan xodim</small></div>
+      <div class="team"><div class="emoji">📸</div><strong>Instagram 02</strong><small>12 ta rejalashtirilgan xodim</small></div>
+      <div class="team"><div class="emoji">📸</div><strong>Instagram 03</strong><small>12 ta rejalashtirilgan xodim</small></div>
+      <div class="team"><div class="emoji">📸</div><strong>Instagram 04</strong><small>12 ta rejalashtirilgan xodim</small></div>
+      <div class="team"><div class="emoji">▶️</div><strong>YouTube 01</strong><small>13 ta rejalashtirilgan xodim</small></div>
+      <div class="team"><div class="emoji">▶️</div><strong>YouTube 02</strong><small>13 ta rejalashtirilgan xodim</small></div>
+      <div class="team"><div class="emoji">▶️</div><strong>YouTube 03</strong><small>13 ta rejalashtirilgan xodim</small></div>
+      <div class="team"><div class="emoji">▶️</div><strong>YouTube 04</strong><small>13 ta rejalashtirilgan xodim</small></div>
+    </div>
+
+    <div class="panel">
+      <strong>Markaziy bosh ofis</strong>
+      <p style="margin-top:8px">12 ta markaziy boshqaruv xodimi rejalashtirilgan.</p>
+    </div>
+
+    <p class="notice">Bu hozircha jamoalar tuzilmasi. Xodimlarning individual profillari, ismlari, ID raqamlari va haqiqiy ish jarayonlari keyingi bosqichda yaratiladi.</p>
+  </section>
+
+  <section id="tasks" class="page">
+    <div class="welcome">
+      <small>ISH JARAYONLARI</small>
+      <h1>Vazifalar</h1>
+      <p>Vazifalarni yozing va ushbu qurilmada saqlang.</p>
+    </div>
+
+    <div class="panel">
+      <label for="taskInput">Yangi vazifa</label>
+      <input id="taskInput" class="field" placeholder="Masalan: Instagram uchun video tayyorlash">
+      <button class="primary" id="addTask">+ Vazifa qo‘shish</button>
+    </div>
+
+    <h3 class="section-title">Vazifalar ro‘yxati</h3>
+    <div id="taskList"></div>
+  </section>
+
+  <section id="brain" class="page">
+    <div class="welcome">
+      <small>MARKAZIY INTELLEKT</small>
+      <h1>AI Brain</h1>
+      <p>Kompaniya uchun markaziy buyruqlar interfeysi.</p>
+    </div>
+
+    <div class="brain">
+      <h2>🧠 IMPERION BRAIN</h2>
+      <p class="hint">Buyruq yozing. Hozirgi versiyada bu faqat namoyish rejimidagi interfeys, haqiqiy AI javob bermaydi.</p>
+      <textarea id="brainInput" class="field" rows="4" placeholder="Masalan: Instagram jamoasiga yangi vazifa ber..."></textarea>
+      <button class="primary" id="sendCommand">Buyruqni yuborish</button>
+      <div class="response" id="brainResponse">Tizim buyruqni kutmoqda...</div>
+    </div>
+
+    <p class="notice">Haqiqiy AI Brain uchun AI modeli, backend, ma'lumotlar bazasi va xodimlar boshqaruv tizimini ulash kerak.</p>
+  </section>
+
+</main>
+
+<footer class="bottom">
+  IMPERION AI © 2026 · COMPANY CONTROL SYSTEM
+</footer>
+
+<script>
+  // Sahifalar o‘rtasida almashish
+  const tabButtons = document.querySelectorAll(".tabs button");
+  const pages = document.querySelectorAll(".page");
+
+  tabButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      tabButtons.forEach(item => item.classList.remove("active"));
+      pages.forEach(page => page.classList.remove("active"));
+
+      button.classList.add("active");
+      document.getElementById(button.dataset.page).classList.add("active");
+    });
+  });
+
+  // Vazifalarni telefonda saqlash
+  const TASK_KEY = "imperion_tasks_v1";
+  let tasks = [];
+
+  try {
+    tasks = JSON.parse(localStorage.getItem(TASK_KEY) || "[]");
+    if (!Array.isArray(tasks)) tasks = [];
+  } catch {
+    tasks = [];
+  }
+
+  function saveTasks() {
+    localStorage.setItem(TASK_KEY, JSON.stringify(tasks));
+  }
+
+  function renderTasks() {
+    const list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    if (tasks.length === 0) {
+      list.innerHTML = '<div class="panel"><p>Hozircha vazifalar yo‘q.</p></div>';
+      return;
+    }
+
+    tasks.forEach(task => {
+      const item = document.createElement("div");
+      item.className = "task";
+
+      const info = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = task.title;
+
+      const date = document.createElement("small");
+      date.textContent = task.date;
+
+      info.append(title, date);
+
+      const remove = document.createElement("button");
+      remove.className = "delete";
+      remove.textContent = "O‘chirish";
+      remove.addEventListener("click", () => {
+        tasks = tasks.filter(entry => entry.id !== task.id);
+        saveTasks();
+        renderTasks();
+      });
+
+      item.append(info, remove);
+      list.appendChild(item);
+    });
+  }
+
+  document.getElementById("addTask").addEventListener("click", () => {
+    const input = document.getElementById("taskInput");
+    const title = input.value.trim();
+
+    if (!title) {
+      alert("Avval vazifa nomini yozing.");
+      return;
+    }
+
+    tasks.unshift({
+      id: Date.now(),
+      title,
+      date: new Date().toLocaleString("uz-UZ")
+    });
+
+    saveTasks();
+    renderTasks();
+    input.value = "";
+  });
+
+  renderTasks();
+
+  // Hozircha AI Brain demo javobi
+  document.getElementById("sendCommand").addEventListener("click", () => {
+    const input = document.getElementById("brainInput");
+    const response = document.getElementById("brainResponse");
+    const command = input.value.trim();
+
+    if (!command) {
+      response.textContent = "Iltimos, avval buyruq yozing.";
+      return;
+    }
+
+    response.textContent =
+      "Buyruq qabul qilindi:\n" + command +
+      "\n\nHolat: Demo rejimi.\nHaqiqiy bajarish uchun AI Brain backend tizimini ulash kerak.";
+  });
+
+  // PWA service worker
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .catch(error => console.log("Service Worker:", error));
+    });
+  }
+</script>
+
+</body>
+</html>
