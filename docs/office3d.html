@@ -49,7 +49,7 @@ a.back{color:var(--gold2);text-decoration:none;font-size:11px;display:block;marg
 </div>
 <div class="hint">Barmoq bilan suring — ofisni aylantiring · Ikki barmoq — masshtab</div>
 <div class="bottom" id="rooms">
-<button class="active" data-room="hq">✦ Bosh ofis</button><button data-room="brain">◈ AI Brain</button><button data-room="ig">◎ Instagram</button><button data-room="yt">▶ YouTube</button><button data-room="finance">◇ Moliya</button><button data-room="meeting">▦ Majlislar zali</button>
+<button class="active" data-room="hq">✦ Bosh ofis</button><button data-room="brain">◈ AI Brain</button><button data-room="ig">◎ Instagram</button><button data-room="yt">▶ YouTube</button><button data-room="finance">◇ Moliya</button><button data-room="meeting">▦ Majlislar zali</button><button data-room="studio">🎬 Studiyalar</button><button data-room="lab">⚙ AI laboratoriya</button>
 </div>
 <div class="panel" id="info"><button class="close" id="closeInfo">×</button><h2 id="infoTitle">Bo‘lim</h2><p id="infoText"></p><a class="back" href="./index.html">← Boshqaruv paneliga qaytish</a></div>
 <script type="importmap">
@@ -59,11 +59,11 @@ a.back{color:var(--gold2);text-decoration:none;font-size:11px;display:block;marg
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 const loading=document.getElementById("loading");
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9e5);scene.fog=new THREE.Fog(0xc7e0ed,42,105);
-const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);camera.position.set(15,11,17);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.45));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.getElementById("scene").appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9d4ef);scene.fog=new THREE.Fog(0xd6e9f2,58,145);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);camera.position.set(27,19,31);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.getElementById("scene").appendChild(renderer.domElement);
 
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=7;controls.maxDistance=29;controls.maxPolarAngle=Math.PI/2.05;controls.target.set(0,1,0);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=9;controls.maxDistance=58;controls.maxPolarAngle=Math.PI/2.05;controls.target.set(0,1,0);
 
 // First-person walking mode for iPhone and desktop.
 let walkMode=false, yaw=0, pitch=-0.06, joyX=0, joyY=0;
@@ -140,8 +140,8 @@ function updateWalk(delta){
   const speed=4.0*delta;
   const dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*speed;
   const dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*speed;
-  camera.position.x=Math.max(-8.15,Math.min(8.15,camera.position.x+dx));
-  camera.position.z=Math.max(-6.15,Math.min(6.15,camera.position.z+dz));
+  camera.position.x=Math.max(-19.2,Math.min(19.2,camera.position.x+dx));
+  camera.position.z=Math.max(-13.2,Math.min(13.2,camera.position.z+dz));
   camera.position.y=1.7;
   syncWalkLook();
 }
@@ -155,8 +155,8 @@ const wall=new THREE.MeshStandardMaterial({color:0xe2e7e9,metalness:.12,roughnes
 const glass=new THREE.MeshPhysicalMaterial({color:0xb9e0ef,metalness:.08,roughness:.08,transparent:true,opacity:.17,transmission:.45,thickness:.15});
 const black=new THREE.MeshStandardMaterial({color:0x090c12,metalness:.45,roughness:.25});
 const screenMat=new THREE.MeshStandardMaterial({color:0x1c3140,emissive:0x102b39,emissiveIntensity:1.5,metalness:.25,roughness:.2});
-const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.35,14),marble);floor.position.y=-.2;floor.receiveShadow=true;scene.add(floor);
-const grid=new THREE.GridHelper(18,36,0x695331,0x342d22);grid.position.y=-.015;grid.material.transparent=true;grid.material.opacity=.22;scene.add(grid);
+const floor=new THREE.Mesh(new THREE.BoxGeometry(42,.45,30),marble);floor.position.y=-.2;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(42,84,0x695331,0x342d22);grid.position.y=-.015;grid.material.transparent=true;grid.material.opacity=.22;scene.add(grid);
 function box(w,h,d,mat,x,y,z,opts={}){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(opts.name)m.userData.name=opts.name;if(opts.desc)m.userData.desc=opts.desc;return m}
 function cyl(rt,rb,h,mat,x,y,z,seg=24){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
 function line(w,h,d,x,y,z){return box(w,h,d,gold,x,y,z)}
@@ -210,6 +210,64 @@ for(let i=0;i<42;i++){
 // distant sun glow and soft cloud forms
 const sun=new THREE.Mesh(new THREE.SphereGeometry(3,24,16),new THREE.MeshBasicMaterial({color:0xfff2d3}));sun.position.set(-28,27,-45);scene.add(sun);
 
+// IMPERION AI — multi-level headquarters atrium and separated department wings.
+// The existing executive/AI core occupies the central atrium; these wings create a genuinely larger office footprint.
+const floorLight=new THREE.MeshStandardMaterial({color:0x9ba9ad,metalness:.16,roughness:.34});
+const wallDark=new THREE.MeshStandardMaterial({color:0x171d25,metalness:.32,roughness:.3});
+const glassBlue=new THREE.MeshPhysicalMaterial({color:0x9bc8d9,transparent:true,opacity:.23,roughness:.08,metalness:.12,transmission:.28});
+const wood=new THREE.MeshStandardMaterial({color:0x60472f,roughness:.42,metalness:.12});
+const whiteStone=new THREE.MeshStandardMaterial({color:0xe1e4e1,roughness:.27,metalness:.12});
+// Wider ground-floor wings, with distinct room zones around a central circulation spine.
+box(12,.34,14,floorLight,-15,.02,0); box(12,.34,14,floorLight,15,.02,0);
+box(12,.34,14,floorLight,-15,5.0,0); box(12,.34,14,floorLight,15,5.0,0);
+box(42,.24,30,wallDark,0,8.25,0);
+// Upper-level perimeter and glass balustrades.
+for(const y of [5.28]){
+ for(const x of [-21,21]) box(.12,1.05,30,glassBlue,x,y+.52,0);
+ for(const z of [-15,15]) box(42,1.05,.12,glassBlue,0,y+.52,z);
+ for(let x=-19;x<=19;x+=3.8){box(.055,1.05,.08,gold,x,y+.52,-14.88);box(.055,1.05,.08,gold,x,y+.52,14.88)}
+}
+// Lift core and twin staircases connecting the levels.
+box(3.4,5.1,3.2,wallDark,0,2.5,10.7);box(3.1,4.8,.08,gold,0,2.5,9.05);
+box(1.1,4.3,.08,screenMat,0,2.5,9.0);
+for(let i=0;i<12;i++){const step=box(2.2,.18,.62,wood,-7+i*.18,.25+i*.34,8-i*.58);step.rotation.z=-.0}
+for(let i=0;i<12;i++){const step=box(2.2,.18,.62,wood,7-i*.18,.25+i*.34,8-i*.58)}
+// Separate glass-walled departments: studios, editing, analytics, HR, finance and boardroom.
+function roomBay(cx,cz,w,d,title,sub,level=0){
+ const y=level;
+ box(w,.16,d,wood,cx,y+.28,cz);box(w,.12,.12,gold,cx,y+.42,cz-d/2);box(w,.12,.12,gold,cx,y+.42,cz+d/2);
+ box(.10,3.15,d,glassBlue,cx-w/2,y+1.98,cz);box(.10,3.15,d,glassBlue,cx+w/2,y+1.98,cz);
+ box(w,3.15,.10,glassBlue,cx,y+1.98,cz-d/2);box(w,3.15,.10,glassBlue,cx,y+1.98,cz+d/2);
+ box(w,.12,.12,gold,cx,y+3.55,cz-d/2);box(w,.12,.12,gold,cx,y+3.55,cz+d/2);
+ const cv=document.createElement('canvas');cv.width=512;cv.height=128;const c=cv.getContext('2d');c.fillStyle='#f1d8a4';c.font='bold 38px Arial';c.textAlign='center';c.fillText(title,256,54);c.fillStyle='#b9c5ce';c.font='22px Arial';c.fillText(sub,256,94);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));sp.scale.set(Math.min(w-1,5.6),1.35,1);sp.position.set(cx,y+3.95,cz-d/2+.2);sp.userData={name:title,desc:sub};scene.add(sp);
+}
+roomBay(-15,-3,9,5.5,'VIDEO STUDIO','Kontent suratga olish va prodakshn');
+roomBay(-15,4,9,5.5,'EDITING SUITE','Montaj, rang va post-prodakshn');
+roomBay(15,-3,9,5.5,'SOCIAL MEDIA','Instagram va YouTube jamoalari');
+roomBay(15,4,9,5.5,'DATA & ANALYTICS','Tahlil, o‘sish va hisobotlar');
+// Upper mezzanine rooms: executive suite, conference room, AI research and finance.
+roomBay(-15,-3,9,5.5,'AI RESEARCH LAB','Model sinovlari va avtomatlashtirish',5.0);
+roomBay(-15,4,9,5.5,'FINANCE OFFICE','Daromad, xarajat va nazorat',5.0);
+roomBay(15,-3,9,5.5,'BOARDROOM','Strategik yig‘ilishlar',5.0);
+roomBay(15,4,9,5.5,'PEOPLE & HR','Xodimlar va jamoa boshqaruvi',5.0);
+// High-end furniture islands in the wings: desks, displays, chairs, sofas and greenery.
+function deskCluster(x,z,accent=0x303b48){
+ const top=new THREE.MeshStandardMaterial({color:accent,roughness:.3,metalness:.2});
+ box(2.35,.16,1.05,wood,x,.95,z);box(2.18,.08,.92,top,x,1.08,z);
+ box(1.05,.72,.08,black,x,1.53,z-.28);box(1.0,.65,.025,screenMat,x,1.53,z-.225);
+ box(.72,.045,.3,black,x,1.16,z+.23);
+ cyl(.38,.4,.13,black,x,.15,z+.92);cyl(.18,.18,.82,black,x,.58,z+.92);cyl(.42,.42,.13,wood,x,1.02,z+.92);
+}
+for(const [cx,cz] of [[-15,-3],[-15,4],[15,-3],[15,4]]){for(let i=0;i<3;i++)deskCluster(cx-2.4+i*2.4,cz+1.2,i%2?0x3c4855:0x25313c)}
+// Lounge islands and living plants make the floors read as a real corporate headquarters.
+function plant(x,z){cyl(.42,.5,.65,wood,x,.38,z);const leaf=new THREE.MeshStandardMaterial({color:0x2d6b4e,roughness:.8});for(let i=0;i<7;i++){const l=new THREE.Mesh(new THREE.ConeGeometry(.18,1.25,8),leaf);l.position.set(x+Math.cos(i)*.28,1.35,z+Math.sin(i)*.28);l.rotation.z=Math.cos(i)*.25;l.castShadow=true;scene.add(l)}}
+for(const [x,z] of [[-20,-12],[-10,-12],[10,-12],[20,-12],[-20,12],[-10,12],[10,12],[20,12]])plant(x,z);
+function sofa(x,z){box(2.7,.45,1.0,wallDark,x,.48,z);box(2.7,.72,.22,wood,x,.88,z-.4);box(.22,.65,1.0,wood,x-1.24,.72,z);box(.22,.65,1.0,wood,x+1.24,.72,z)}
+sofa(-12,10.5);sofa(12,10.5);
+// Expanded city skyline around the full-width glass office.
+for(let i=0;i<34;i++){const h=9+(i*17%27),x=-58+(i*13.7%116),z=-48-(i%4)*6;const b=new THREE.Mesh(new THREE.BoxGeometry(2.6+(i%3),h,2.8),cityMats[i%cityMats.length]);b.position.set(x,-2.5-h/2,z);scene.add(b)}
+
 // Finance and boardroom accents.
 box(2.2,.16,1.0,darkGold,0,.75,-5.0);box(1.6,.65,.08,black,0,1.2,-5.35);box(1.48,.5,.025,screenMat,0,1.2,-5.29);
 for(let i=0;i<5;i++){cyl(.32,.32,.12,black,-2.5+i*1.25,.12,-5.0);cyl(.2,.2,.72,black,-2.5+i*1.25,.52,-5.0);cyl(.34,.34,.1,darkGold,-2.5+i*1.25,.92,-5.0)}
@@ -244,6 +302,8 @@ avatar(-5, -2,0x39465c);avatar(5,-2,0x54432d);avatar(-5,4.3,0x3b354b);avatar(5,4
 for(const [x,z] of [[-6,-5],[6,-5],[-6,5],[6,5]]){const l=new THREE.PointLight(0xf4dba8,12,7,2);l.position.set(x,3.7,z);scene.add(l);cyl(.24,.24,.08,gold,x,4.55,z)}
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected="hq";
 const roomInfo={
+studio:["Kontent studiyalari","Katta video suratga olish, montaj va post-prodakshn zonalari."],
+lab:["AI laboratoriya","AI tadqiqotlari, avtomatlashtirish va model sinovlari uchun alohida xona."],
 hq:["Bosh ofis","IMPERION AI bosh qarorgohi. Boshqaruv, strategiya va kundalik qarorlar markazi."],
 brain:["AI Brain","Markaziy AI boshqaruv markazi. Hozircha 3D maket; haqiqiy AI backend alohida ulanadi."],
 ig:["Instagram bo‘limi","4 ta Instagram jamoasi. Har birida 12 tadan virtual rol rejalashtirilgan."],
@@ -251,7 +311,7 @@ yt:["YouTube bo‘limi","4 ta YouTube jamoasi. Har birida 13 tadan virtual rol r
 finance:["Moliya bo‘limi","Daromad, xarajat va har bir kanal bo‘yicha moliyaviy hisobotlar uchun ajratilgan hudud."],
 meeting:["Majlislar zali","Strategik yig‘ilishlar, AI xodimlar hisobotlari va vazifalarni ko‘rib chiqish uchun xona."]
 };
-function focusRoom(id){selected=id;document.querySelectorAll("#rooms button").forEach(b=>b.classList.toggle("active",b.dataset.room===id));let pos={hq:[0,12,16],brain:[0,7,-.2],ig:[-9,7,2],yt:[9,7,2],finance:[0,6,-8],meeting:[0,8,10]}[id];camera.position.set(...pos);controls.target.set(...({hq:[0,1,0],brain:[0,1,-1.9],ig:[-5,1,1],yt:[5,1,1],finance:[0,1,-5],meeting:[0,1,5]}[id]));document.getElementById("roomTitle").textContent=roomInfo[id][0];document.getElementById("roomDesc").textContent=roomInfo[id][1]}
+function focusRoom(id){selected=id;document.querySelectorAll("#rooms button").forEach(b=>b.classList.toggle("active",b.dataset.room===id));let pos={hq:[27,19,31],brain:[0,9,-.2],ig:[-17,8,2],yt:[17,8,2],finance:[-15,9,4],meeting:[15,9,-3],studio:[-15,8,-3],lab:[-15,9,-3]}[id];camera.position.set(...pos);controls.target.set(...({hq:[0,2,0],brain:[0,1,-1.9],ig:[-15,1,1],yt:[15,1,1],finance:[-15,1,4],meeting:[15,1,-3],studio:[-15,1,-3],lab:[-15,1,-3]}[id]));document.getElementById("roomTitle").textContent=roomInfo[id][0];document.getElementById("roomDesc").textContent=roomInfo[id][1]}
 document.querySelectorAll("#rooms button").forEach(b=>b.addEventListener("click",()=>focusRoom(b.dataset.room)));
 document.getElementById("homeView").onclick=()=>focusRoom("hq");
 let rotating=false;document.getElementById("rotate").onclick=e=>{rotating=!rotating;e.currentTarget.classList.toggle("active",rotating);controls.autoRotate=rotating;controls.autoRotateSpeed=.65};
