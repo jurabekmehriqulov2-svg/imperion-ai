@@ -1,10 +1,11 @@
 
-const CACHE_NAME = "imperion-ai-v2";
+const CACHE_NAME = "imperion-ai-v3d2";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./office3d.html"
 ];
 
 self.addEventListener("install", event => {

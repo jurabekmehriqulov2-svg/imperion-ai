@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>IMPERION AI — Luxury 3D Office</title>
+<style>
+:root{--bg:#080b12;--panel:rgba(18,22,31,.88);--line:rgba(213,177,104,.24);--gold:#d8b56d;--gold2:#f0d9a1;--muted:#a6a9b1;--white:#f5f1e8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}
+#scene{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+.top{position:fixed;z-index:5;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 12px) 15px 12px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#080b12eF,transparent)}
+.brand{font-size:14px;font-weight:900;letter-spacing:1.8px}.brand span{color:var(--gold)}.sub{font-size:9px;color:var(--muted);letter-spacing:1.5px;margin-top:4px}.live{font-size:10px;color:#8de0b7;border:1px solid #8de0b744;border-radius:30px;padding:7px 10px;background:#07130f99}
+.hud{position:fixed;z-index:5;left:13px;top:calc(env(safe-area-inset-top) + 75px);width:min(215px,58vw);background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;backdrop-filter:blur(14px);box-shadow:0 12px 40px #0006}
+.hud .eyebrow{font-size:9px;letter-spacing:1.5px;color:var(--gold)}.hud h1{font-size:17px;margin:6px 0 4px}.hud p{font-size:10px;color:var(--muted);line-height:1.5}.metrics{display:flex;gap:12px;margin-top:10px}.metric b{display:block;color:var(--gold2);font-size:17px}.metric small{font-size:9px;color:var(--muted)}
+.right{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 80px);z-index:6;display:flex;flex-direction:column;gap:7px}.tool{border:1px solid var(--line);background:#10141dcc;color:var(--white);border-radius:11px;padding:10px 11px;font-size:10px;backdrop-filter:blur(12px);min-width:88px;text-align:left}.tool:active,.tool.active{border-color:var(--gold);background:#3b3020dd}.tool span{color:var(--gold);margin-right:5px}
+.bottom{position:fixed;z-index:5;bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;right:12px;display:flex;gap:7px;overflow-x:auto;padding:2px 0;scrollbar-width:none}.bottom button{white-space:nowrap;border:1px solid var(--line);background:#10141ddd;color:var(--white);border-radius:30px;padding:11px 14px;font-size:10px;backdrop-filter:blur(12px)}.bottom button.active{background:#5a4727;border-color:var(--gold)}
+.hint{position:fixed;z-index:4;bottom:calc(env(safe-area-inset-bottom) + 66px);left:0;right:0;text-align:center;color:#c8c1b1;font-size:10px;text-shadow:0 2px 8px #000}
+.panel{position:fixed;z-index:10;left:13px;right:13px;bottom:calc(env(safe-area-inset-bottom) + 65px);max-width:520px;margin:auto;padding:16px;background:rgba(14,17,24,.96);border:1px solid var(--line);border-radius:17px;backdrop-filter:blur(18px);box-shadow:0 20px 60px #0009;display:none}.panel.show{display:block}.panel h2{font-size:16px;margin-bottom:6px}.panel p{font-size:12px;color:var(--muted);line-height:1.6}.close{float:right;background:none;border:0;color:var(--gold);font-size:20px;padding:0 4px}
+.loading{position:fixed;inset:0;z-index:20;background:#080b12;display:grid;place-items:center;text-align:center;padding:25px}.loading strong{display:block;font-size:18px;letter-spacing:2px;color:var(--gold)}.loading small{display:block;color:var(--muted);margin-top:10px;line-height:1.5}
+a.back{color:var(--gold2);text-decoration:none;font-size:11px;display:block;margin-top:8px}
+@media(min-width:760px){.hud{width:235px}.tool{font-size:11px;padding:12px}.bottom{left:50%;right:auto;transform:translateX(-50%)}}
+
+.walk-toggle{position:fixed;z-index:8;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);border:1px solid rgba(213,177,104,.5);background:rgba(42,32,18,.94);color:#f5e8c9;border-radius:12px;padding:11px 13px;font-size:11px;font-weight:700;backdrop-filter:blur(12px)}
+.walk-toggle.active{background:#8b6b34;color:#fff;border-color:#f0d9a1}
+.joystick{position:fixed;z-index:8;left:18px;bottom:calc(env(safe-area-inset-bottom) + 82px);width:126px;height:126px;border:1px solid rgba(240,217,161,.45);border-radius:50%;background:rgba(10,13,19,.42);backdrop-filter:blur(7px);display:none;touch-action:none}
+.joystick.show{display:block}.joy-knob{position:absolute;width:48px;height:48px;left:39px;top:39px;border-radius:50%;background:linear-gradient(145deg,#f0d9a1,#9d783b);border:2px solid #f7e7bf;box-shadow:0 4px 20px #0009;pointer-events:none}
+.walk-tip{position:fixed;z-index:7;bottom:calc(env(safe-area-inset-bottom) + 220px);left:0;right:0;text-align:center;color:#f0d9a1;font-size:10px;text-shadow:0 2px 7px #000;display:none;pointer-events:none}
+.walk-tip.show{display:block}
+@media(min-width:760px){.joystick{width:140px;height:140px}.joy-knob{left:45px;top:45px}.walk-toggle{right:20px}}
+
+</style>
+</head>
+<body>
+<div id="scene"></div>
+
+<button class="walk-toggle" id="walkToggle">🚶 Yurish rejimi</button>
+<div class="joystick" id="joystick" aria-label="Yurish boshqaruvi"><div class="joy-knob" id="joyKnob"></div></div>
+<div class="walk-tip" id="walkTip">Chap joystick — yurish · Ekranni suring — atrofga qarash · WASD — kompyuterda yurish</div>
+
+<div class="loading" id="loading"><div><strong>IMPERION AI</strong><small>Luxury 3D ofis yuklanmoqda…<br>Internet aloqasi talab qilinadi.</small></div></div>
+<header class="top"><div><div class="brand">IMPERION <span>AI</span></div><div class="sub">VIRTUAL HEADQUARTERS · LUXURY EDITION</div></div><div class="live">● 3D MUHIT</div></header>
+<aside class="hud"><div class="eyebrow">BOSH QAROR MARKAZI</div><h1 id="roomTitle">Bosh ofis</h1><p id="roomDesc">IMPERION AI virtual qarorgohi. Xonani aylantirib ko‘ring va bo‘limlarni tanlang.</p><div class="metrics"><div class="metric"><b>112</b><small>REJADAGI AI</small></div><div class="metric"><b>08</b><small>JAMOA</small></div></div></aside>
+<div class="right">
+<button class="tool" id="homeView"><span>⌂</span> Umumiy ko‘rinish</button>
+<button class="tool" id="rotate"><span>◌</span> Aylantirish</button>
+<button class="tool" id="zoomIn"><span>＋</span> Yaqinlashtir</button>
+<button class="tool" id="zoomOut"><span>－</span> Uzoqlashtir</button>
+</div>
+<div class="hint">Barmoq bilan suring — ofisni aylantiring · Ikki barmoq — masshtab</div>
+<div class="bottom" id="rooms">
+<button class="active" data-room="hq">✦ Bosh ofis</button><button data-room="brain">◈ AI Brain</button><button data-room="ig">◎ Instagram</button><button data-room="yt">▶ YouTube</button><button data-room="finance">◇ Moliya</button><button data-room="meeting">▦ Majlislar zali</button>
+</div>
+<div class="panel" id="info"><button class="close" id="closeInfo">×</button><h2 id="infoTitle">Bo‘lim</h2><p id="infoText"></p><a class="back" href="./index.html">← Boshqaruv paneliga qaytish</a></div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+const loading=document.getElementById("loading");
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x080b12);scene.fog=new THREE.Fog(0x080b12,18,42);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);camera.position.set(13,12,16);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.getElementById("scene").appendChild(renderer.domElement);
+
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=7;controls.maxDistance=29;controls.maxPolarAngle=Math.PI/2.05;controls.target.set(0,1,0);
+
+// First-person walking mode for iPhone and desktop.
+let walkMode=false, yaw=0, pitch=-0.06, joyX=0, joyY=0;
+const walkToggle=document.getElementById("walkToggle");
+const joystick=document.getElementById("joystick");
+const joyKnob=document.getElementById("joyKnob");
+const walkTip=document.getElementById("walkTip");
+const keys={};
+let lookPointer=null,lastLookX=0,lastLookY=0;
+const forward=new THREE.Vector3(), rightVec=new THREE.Vector3();
+function syncWalkLook(){
+  const dir=new THREE.Vector3(
+    Math.sin(yaw)*Math.cos(pitch),
+    Math.sin(pitch),
+    -Math.cos(yaw)*Math.cos(pitch)
+  );
+  camera.lookAt(camera.position.clone().add(dir));
+}
+function setWalkMode(on){
+  walkMode=on;
+  controls.enabled=!on;
+  walkToggle.classList.toggle("active",on);
+  walkToggle.textContent=on?"↩ Ko‘rish rejimi":"🚶 Yurish rejimi";
+  joystick.classList.toggle("show",on);
+  walkTip.classList.toggle("show",on);
+  document.querySelectorAll(".right,.bottom,.hud").forEach(el=>el.style.opacity=on?".45":"1");
+  if(on){
+    const dir=controls.target.clone().sub(camera.position);
+    yaw=Math.atan2(dir.x,-dir.z);
+    pitch=Math.atan2(dir.y,Math.sqrt(dir.x*dir.x+dir.z*dir.z));
+    camera.position.y=1.7;
+    syncWalkLook();
+  }else{
+    controls.target.copy(camera.position).add(new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw)).multiplyScalar(5));
+  }
+}
+walkToggle.addEventListener("click",()=>setWalkMode(!walkMode));
+function updateJoystick(e){
+  const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  let dx=e.clientX-cx,dy=e.clientY-cy;
+  const max=r.width*.34,len=Math.hypot(dx,dy);
+  if(len>max){dx=dx/len*max;dy=dy/len*max}
+  joyX=dx/max;joyY=dy/max;
+  joyKnob.style.transform=`translate(${dx}px,${dy}px)`;
+}
+function resetJoystick(){joyX=0;joyY=0;joyKnob.style.transform="translate(0px,0px)"}
+joystick.addEventListener("pointerdown",e=>{joystick.setPointerCapture(e.pointerId);updateJoystick(e)});
+joystick.addEventListener("pointermove",e=>{if(e.buttons||e.pressure>0)updateJoystick(e)});
+joystick.addEventListener("pointerup",resetJoystick);
+joystick.addEventListener("pointercancel",resetJoystick);
+renderer.domElement.addEventListener("pointerdown",e=>{
+  if(!walkMode)return;
+  lookPointer=e.pointerId;lastLookX=e.clientX;lastLookY=e.clientY;
+});
+renderer.domElement.addEventListener("pointermove",e=>{
+  if(!walkMode||lookPointer!==e.pointerId)return;
+  const dx=e.clientX-lastLookX,dy=e.clientY-lastLookY;
+  lastLookX=e.clientX;lastLookY=e.clientY;
+  yaw-=dx*.004;pitch-=dy*.003;
+  pitch=Math.max(-1.05,Math.min(1.05,pitch));
+  syncWalkLook();
+});
+function endLook(e){if(lookPointer===e.pointerId)lookPointer=null}
+renderer.domElement.addEventListener("pointerup",endLook);
+renderer.domElement.addEventListener("pointercancel",endLook);
+addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true;if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(e.key.toLowerCase()))e.preventDefault()});
+addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false});
+function updateWalk(delta){
+  if(!walkMode)return;
+  let f=-joyY, s=joyX;
+  if(keys.w||keys.arrowup)f+=1;if(keys.s||keys.arrowdown)f-=1;
+  if(keys.d||keys.arrowright)s+=1;if(keys.a||keys.arrowleft)s-=1;
+  const mag=Math.hypot(f,s);if(mag>1){f/=mag;s/=mag}
+  const speed=4.0*delta;
+  const dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*speed;
+  const dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*speed;
+  camera.position.x=Math.max(-8.15,Math.min(8.15,camera.position.x+dx));
+  camera.position.z=Math.max(-6.15,Math.min(6.15,camera.position.z+dz));
+  camera.position.y=1.7;
+  syncWalkLook();
+}
+
+scene.add(new THREE.HemisphereLight(0xb9c8df,0x30251a,2.0));
+const key=new THREE.DirectionalLight(0xffe1a8,3.0);key.position.set(8,15,9);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
+const gold=new THREE.MeshStandardMaterial({color:0xb58b48,metalness:.78,roughness:.25});
+const darkGold=new THREE.MeshStandardMaterial({color:0x574326,metalness:.72,roughness:.32});
+const marble=new THREE.MeshStandardMaterial({color:0x262a32,metalness:.22,roughness:.28});
+const wall=new THREE.MeshStandardMaterial({color:0x171c26,metalness:.18,roughness:.58});
+const glass=new THREE.MeshPhysicalMaterial({color:0x6e8795,metalness:.3,roughness:.12,transparent:true,opacity:.28});
+const black=new THREE.MeshStandardMaterial({color:0x090c12,metalness:.45,roughness:.25});
+const screenMat=new THREE.MeshStandardMaterial({color:0x1c3140,emissive:0x102b39,emissiveIntensity:1.5,metalness:.25,roughness:.2});
+const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.35,14),marble);floor.position.y=-.2;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(18,36,0x695331,0x342d22);grid.position.y=-.015;grid.material.transparent=true;grid.material.opacity=.22;scene.add(grid);
+function box(w,h,d,mat,x,y,z,opts={}){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(opts.name)m.userData.name=opts.name;if(opts.desc)m.userData.desc=opts.desc;return m}
+function cyl(rt,rb,h,mat,x,y,z,seg=24){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
+function line(w,h,d,x,y,z){return box(w,h,d,gold,x,y,z)}
+// Architectural perimeter and raised trim.
+box(18,.22,.22,gold,0,0,7);box(18,.22,.22,gold,0,0,-7);box(.22,.22,14,gold,9,0,0);box(.22,.22,14,gold,-9,0,0);
+box(18,5,.25,wall,0,2.5,-6.9);box(.25,5,14,wall,-8.9,2.5,0);box(.25,5,14,wall,8.9,2.5,0);
+// Tall glass partitions, left/right wing separators.
+for(const x of [-3,3]){box(.09,3.1,13,glass,x,1.55,0);box(.12,.12,13,gold,x,3.1,0);box(.12,.12,13,gold,x,0,0)}
+// Decorative ceiling ribs.
+for(let z=-5.8;z<=5.8;z+=2.9){box(17,.12,.13,darkGold,0,4.8,z)}
+// Executive desk.
+box(3.5,.22,1.35,darkGold,0,.95,3.8);box(3.25,.18,1.18,black,0,1.13,3.8);box(.18,.9,.2,gold,-1.45,.45,3.8);box(.18,.9,.2,gold,1.45,.45,3.8);
+box(1.05,.08,.62,screenMat,0,1.55,3.55);box(1.15,.08,.12,gold,0,1.52,3.2);
+cyl(.5,.55,.15,black,0,.1,5.1);cyl(.32,.32,1.05,black,0,.68,5.1);cyl(.58,.58,.18,darkGold,0,1.22,5.1);
+// Executive wall logo plinth and luminous monogram.
+box(4.8,2.3,.18,black,0,2.4,-6.65);box(4.5,.035,.035,gold,0,3.48,-6.52);
+const logoCanvas=document.createElement("canvas");logoCanvas.width=1024;logoCanvas.height=360;const ctx=logoCanvas.getContext("2d");ctx.fillStyle="#f1d79e";ctx.font="bold 100px Arial";ctx.textAlign="center";ctx.fillText("IMPERION",512,155);ctx.fillStyle="#b99555";ctx.font="bold 42px Arial";ctx.fillText("A I   H E A D Q U A R T E R S",512,235);
+const logoTex=new THREE.CanvasTexture(logoCanvas);const logo=new THREE.Mesh(new THREE.PlaneGeometry(4.3,1.5),new THREE.MeshBasicMaterial({map:logoTex,transparent:true}));logo.position.set(0,2.45,-6.52);scene.add(logo);
+// Workstation clusters in department zones.
+function workstation(x,z,team,desc){box(1.5,.13,.85,darkGold,x,.82,z);box(1.42,.1,.78,black,x,.94,z);box(.72,.58,.08,black,x,1.32,z-.22);box(.65,.48,.025,screenMat,x,1.32,z-.165);box(.52,.035,.28,black,x,1.02,z+.1);cyl(.24,.28,.1,black,x,0.45,z+.65);cyl(.12,.12,.78,black,x,.78,z+.65);cyl(.34,.34,.1,darkGold,x,1.18,z+.65);box(.32,.035,.32,black,x,1.24,z+.65);
+const labelCanvas=document.createElement("canvas");labelCanvas.width=512;labelCanvas.height=128;const c=labelCanvas.getContext("2d");c.fillStyle="#ead29e";c.font="bold 48px Arial";c.textAlign="center";c.fillText(team,256,78);const tex=new THREE.CanvasTexture(labelCanvas);const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));spr.scale.set(2.1,.52,1);spr.position.set(x,2.05,z-.1);spr.userData={name:team,desc};scene.add(spr)}
+workstation(-5,-3,"INSTAGRAM 01","Instagram jamoasi: kontent rejalari, dizayn va auditoriya tahlili. 12 ta virtual rol rejalashtirilgan.");
+workstation(-5,0,"INSTAGRAM 02","Instagram jamoasi 02. Har bir kontent egasi tasdig‘idan keyin e’lon qilinadi.");
+workstation(-5,3,"INSTAGRAM 03","Instagram jamoasi 03. 12 ta virtual rol rejalashtirilgan.");
+workstation(-5,5.3,"INSTAGRAM 04","Instagram jamoasi 04. 12 ta virtual rol rejalashtirilgan.");
+workstation(5,-3,"YOUTUBE 01","YouTube jamoasi: ssenariy, montaj, thumbnail va SEO. 13 ta virtual rol rejalashtirilgan.");
+workstation(5,0,"YOUTUBE 02","YouTube jamoasi 02. 13 ta virtual rol rejalashtirilgan.");
+workstation(5,3,"YOUTUBE 03","YouTube jamoasi 03. 13 ta virtual rol rejalashtirilgan.");
+workstation(5,5.3,"YOUTUBE 04","YouTube jamoasi 04. 13 ta virtual rol rejalashtirilgan.");
+// AI Brain centerpiece, glowing rings and core.
+cyl(1.25,1.25,.22,darkGold,0,.16,-1.9,64);cyl(.95,.95,.14,black,0,.34,-1.9,64);
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.72,2),new THREE.MeshStandardMaterial({color:0xd8b56d,emissive:0x9a6723,emissiveIntensity:1.4,metalness:.7,roughness:.18}));core.position.set(0,1.45,-1.9);core.castShadow=true;scene.add(core);
+const ring1=new THREE.Mesh(new THREE.TorusGeometry(1.1,.035,12,80),gold);ring1.position.set(0,1.45,-1.9);ring1.rotation.x=Math.PI/2.5;scene.add(ring1);
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.35,.022,10,80),gold);ring2.position.set(0,1.45,-1.9);ring2.rotation.y=Math.PI/2.4;scene.add(ring2);
+function pillar(x,z){cyl(.13,.18,3.5,darkGold,x,1.75,z);cyl(.23,.23,.12,gold,x,3.45,z);cyl(.23,.23,.12,gold,x,.08,z)}
+[[-8,-6.2],[8,-6.2],[-8,6.2],[8,6.2]].forEach(p=>pillar(...p));
+// Finance and boardroom accents.
+box(2.2,.16,1.0,darkGold,0,.75,-5.0);box(1.6,.65,.08,black,0,1.2,-5.35);box(1.48,.5,.025,screenMat,0,1.2,-5.29);
+for(let i=0;i<5;i++){cyl(.32,.32,.12,black,-2.5+i*1.25,.12,-5.0);cyl(.2,.2,.72,black,-2.5+i*1.25,.52,-5.0);cyl(.34,.34,.1,darkGold,-2.5+i*1.25,.92,-5.0)}
+// Small stylized human-like AI avatars, no real-person likeness.
+function avatar(x,z,shirt){const bodyMat=new THREE.MeshStandardMaterial({color:shirt,metalness:.25,roughness:.45});cyl(.23,.28,.72,bodyMat,x,.75,z,16);const head=new THREE.Mesh(new THREE.SphereGeometry(.2,20,16),new THREE.MeshStandardMaterial({color:0xc9a77c,roughness:.7}));head.position.set(x,1.25,z);head.castShadow=true;scene.add(head);const hair=new THREE.Mesh(new THREE.SphereGeometry(.205,16,10,0,Math.PI*2,0,Math.PI/2),black);hair.position.set(x,1.29,z);scene.add(hair);box(.48,.07,.22,black,x,.42,z+.05)}
+avatar(-5, -2,0x39465c);avatar(5,-2,0x54432d);avatar(-5,4.3,0x3b354b);avatar(5,4.3,0x344d4a);
+// Warm spotlights and decorative floor strips.
+for(const [x,z] of [[-6,-5],[6,-5],[-6,5],[6,5]]){const l=new THREE.PointLight(0xd9ad62,18,6,2);l.position.set(x,3.7,z);scene.add(l);cyl(.24,.24,.08,gold,x,4.55,z)}
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected="hq";
+const roomInfo={
+hq:["Bosh ofis","IMPERION AI bosh qarorgohi. Boshqaruv, strategiya va kundalik qarorlar markazi."],
+brain:["AI Brain","Markaziy AI boshqaruv markazi. Hozircha 3D maket; haqiqiy AI backend alohida ulanadi."],
+ig:["Instagram bo‘limi","4 ta Instagram jamoasi. Har birida 12 tadan virtual rol rejalashtirilgan."],
+yt:["YouTube bo‘limi","4 ta YouTube jamoasi. Har birida 13 tadan virtual rol rejalashtirilgan."],
+finance:["Moliya bo‘limi","Daromad, xarajat va har bir kanal bo‘yicha moliyaviy hisobotlar uchun ajratilgan hudud."],
+meeting:["Majlislar zali","Strategik yig‘ilishlar, AI xodimlar hisobotlari va vazifalarni ko‘rib chiqish uchun xona."]
+};
+function focusRoom(id){selected=id;document.querySelectorAll("#rooms button").forEach(b=>b.classList.toggle("active",b.dataset.room===id));let pos={hq:[0,12,16],brain:[0,7,-.2],ig:[-9,7,2],yt:[9,7,2],finance:[0,6,-8],meeting:[0,8,10]}[id];camera.position.set(...pos);controls.target.set(...({hq:[0,1,0],brain:[0,1,-1.9],ig:[-5,1,1],yt:[5,1,1],finance:[0,1,-5],meeting:[0,1,5]}[id]));document.getElementById("roomTitle").textContent=roomInfo[id][0];document.getElementById("roomDesc").textContent=roomInfo[id][1]}
+document.querySelectorAll("#rooms button").forEach(b=>b.addEventListener("click",()=>focusRoom(b.dataset.room)));
+document.getElementById("homeView").onclick=()=>focusRoom("hq");
+let rotating=false;document.getElementById("rotate").onclick=e=>{rotating=!rotating;e.currentTarget.classList.toggle("active",rotating);controls.autoRotate=rotating;controls.autoRotateSpeed=.65};
+document.getElementById("zoomIn").onclick=()=>{camera.position.multiplyScalar(.86)};
+document.getElementById("zoomOut").onclick=()=>{camera.position.multiplyScalar(1.16)};
+document.getElementById("closeInfo").onclick=()=>document.getElementById("info").classList.remove("show");
+renderer.domElement.addEventListener("pointerdown",e=>{const rect=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(scene.children,true);for(const hit of hits){let obj=hit.object;while(obj&&!(obj.userData.name||obj.userData.desc))obj=obj.parent;if(obj&&(obj.userData.name||obj.userData.desc)){document.getElementById("infoTitle").textContent=obj.userData.name||"AI ish joyi";document.getElementById("infoText").textContent=obj.userData.desc||"Virtual ofis obyekti.";document.getElementById("info").classList.add("show");break}}});
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const delta=Math.min(clock.getDelta(),.05);if(walkMode)updateWalk(delta);else controls.update();core.rotation.y+=.004;ring1.rotation.z+=.002;ring2.rotation.x-=.002;renderer.render(scene,camera)}
+animate();loading.style.display="none";
+addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+</script>
+</body></html>
