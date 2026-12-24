@@ -40,8 +40,8 @@ a.back{color:var(--gold2);text-decoration:none;font-size:11px;display:block;marg
 <div class="walk-tip" id="walkTip">Joystick — yuring · Ekranni suring — atrofga qarang · Lift tugmalari — qavat tanlash · WASD — kompyuterda</div>
 
 <div class="loading" id="loading"><div><strong>IMPERION AI</strong><small>Luxury 3D ofis yuklanmoqda…<br>Internet aloqasi talab qilinadi.</small></div></div>
-<header class="top"><a class="backtop" href="./index.html" aria-label="Orqaga">← <span>Orqaga</span></a><div><div class="brand">IMPERION <span>AI</span></div><div class="sub">IMPERION AI TOWER · MAIN ENTRANCE · 3 LEVELS</div></div><div class="live">● 3D MUHIT</div></header>
-<aside class="hud"><div class="eyebrow">BOSH QAROR MARKAZI</div><h1 id="roomTitle">Bosh ofis</h1><p id="roomDesc">Direktor tashqi maydondan asosiy eshik orqali kiradi, qabulxona va liftlardan foydalanib bo‘limlarni shaxsan tekshiradi.</p><div class="metrics"><div class="metric"><b>112</b><small>REJADAGI AI</small></div><div class="metric"><b>08</b><small>JAMOA</small></div></div></aside>
+<header class="top"><a class="backtop" href="./index.html" aria-label="Orqaga">← <span>Orqaga</span></a><div><div class="brand">IMPERION <span>AI</span></div><div class="sub">IMPERION AI · EXECUTIVE HEADQUARTERS</div></div><div class="live">● 3D VIRTUAL OFIS</div></header>
+<aside class="hud"><div class="eyebrow">BOSH QAROR MARKAZI</div><h1 id="roomTitle">Bosh ofis</h1><p id="roomDesc">Direktor tashqi maydondan asosiy eshik orqali kiradi, qabulxona va liftlardan foydalanib bo‘limlarni shaxsan tekshiradi.</p><div class="metrics"><div class="metric"><b>08</b><small>ASOSIY AI JAMOA</small></div><div class="metric"><b>03</b><small>OFIS QAVATLARI</small></div></div></aside>
 <div class="levels" id="levels"><button class="active" data-floor="0">1-qavat</button><button data-floor="1">2-qavat</button><button data-floor="2">3-qavat</button></div>
 <div class="right">
 <button class="tool" id="homeView"><span>⌂</span> Umumiy ko‘rinish</button>
@@ -51,7 +51,7 @@ a.back{color:var(--gold2);text-decoration:none;font-size:11px;display:block;marg
 </div>
 <div class="hint">Barmoq bilan suring — ofisni aylantiring · Ikki barmoq — masshtab</div>
 <div class="bottom" id="rooms">
-<button class="active" data-room="hq">✦ Bosh ofis</button><button data-room="brain">◈ AI Brain</button><button data-room="ig">◎ Instagram</button><button data-room="yt">▶ YouTube</button><button data-room="finance">◇ Moliya</button><button data-room="meeting">▦ Majlislar zali</button><button data-room="studio">🎬 Studiyalar</button><button data-room="lab">⚙ AI laboratoriya</button>
+<button class="active" data-room="hq">✦ Bosh ofis</button><button data-room="brain">◈ AI Brain</button><button data-room="ig">◎ Instagram</button><button data-room="yt">▶ YouTube</button><button data-room="finance">◇ Moliya</button><button data-room="meeting">▦ Majlislar zali</button><button data-room="studio">🎬 Studiyalar</button><button data-room="lab">⚙ AI laboratoriya</button><button data-staff="0">👩🏻 ATLAS</button><button data-staff="1">👩🏻 LEON</button><button data-staff="2">👩🏻 ORION</button><button data-staff="3">👩🏻 VICTOR</button><button data-staff="4">👩🏻 ZUHRA</button><button data-staff="5">👩🏻 MADINA</button><button data-staff="6">👩🏻 NILUFAR</button><button data-staff="7">👩🏻 SABINA</button>
 </div>
 <div class="panel" id="info"><button class="close" id="closeInfo">×</button><h2 id="infoTitle">Bo‘lim</h2><p id="infoText"></p><a class="back" href="./index.html">← Boshqaruv paneliga qaytish</a></div>
 <script type="importmap">
@@ -228,7 +228,30 @@ const departments=[
 [-22,-13,15,12,6.5,'AI RESEARCH LAB','AI tajribalari, agentlar va avtomatlashtirish laboratoriyasi.'],[-22,13,15,12,6.5,'ENGINEERING','Dasturlash, platforma va texnik infratuzilma.'],[22,-13,15,12,6.5,'FINANCE & LEGAL','Moliya, xarajatlar, daromad va huquqiy nazorat.'],[22,13,15,12,6.5,'PEOPLE & HR','Xodimlar, ishga qabul qilish va jamoa boshqaruvi.'],
 [-22,-13,15,12,13,'CEO OFFICE','Bosh direktor kabineti va strategik qarorlar.'],[-22,13,15,12,13,'BOARDROOM','Katta majlislar va strategik rejalashtirish.'],[22,-13,15,12,13,'AI BRAIN CENTER','Barcha AI jamoalarini boshqarish markazi.'],[22,13,15,12,13,'CLIENT & PARTNERS','Hamkorlar va mijozlar bilan uchrashuvlar.']
 ];
+
 for(const a of departments)officeRoom(...a);
+// IMPERION AI — named executive council (8 core AI employees).
+const executiveStaff = [
+  {name:"ATLAS", role:"Bosh direktor", desc:"Kompaniya strategiyasi, yakuniy qarorlar va barcha bo‘limlar nazorati."},
+  {name:"LEON", role:"Strateg", desc:"Uzoq muddatli strategiya, maqsadlar va biznes rivoji."},
+  {name:"ORION", role:"Analitik", desc:"Ma’lumotlar tahlili, KPI, prognoz va samaradorlik."},
+  {name:"VICTOR", role:"Auditor", desc:"Jarayonlar, xavfsizlik, sifat va ichki nazorat."},
+  {name:"ZUHRA", role:"Kontent menejeri", desc:"Kontent reja, ssenariylar va media ishlab chiqarish."},
+  {name:"MADINA", role:"Marketing rahbari", desc:"Brend, reklama, auditoriya va o‘sish strategiyasi."},
+  {name:"NILUFAR", role:"Texnik direktor", desc:"Platforma, dasturlash, integratsiya va texnik infratuzilma."},
+  {name:"SABINA", role:"Moliyachi", desc:"Budjet, daromad, xarajat va moliyaviy hisobotlar."},
+;
+const executiveModels=[];
+executiveStaff.forEach((person,i)=>{
+  const angle=(Math.PI*2*i)/executiveStaff.length;
+  const x=-22+Math.cos(angle)*5.1;
+  const z=13+Math.sin(angle)*3.8;
+  const model=human(x,z,13.25,i,person.name+' · '+person.role);
+  model.userData.name=person.name+' — '+person.role;
+  model.userData.desc=person.desc;
+  executiveModels.push(model);
+});
+
 // Executive reception, lounge seating and plants distributed across floors.
 function plant(x,z,y){cylinder(.42,.5,.65,wood,x,y+.35,z);const leaf=new THREE.MeshStandardMaterial({color:0x2d6b4e,roughness:.8});for(let i=0;i<8;i++){const l=new THREE.Mesh(new THREE.ConeGeometry(.22,1.5,9),leaf);l.position.set(x+Math.cos(i*Math.PI/4)*.3,y+1.35,z+Math.sin(i*Math.PI/4)*.3);l.rotation.z=Math.cos(i*Math.PI/4)*.22;scene.add(l)}}
 function sofa(x,z,y){box(3,.5,1.1,dark,x,y+.45,z);box(3,.8,.22,wood,x,y+.95,z-.45);box(.22,.7,1.1,wood,x-1.4,y+.72,z);box(.22,.7,1.1,wood,x+1.4,y+.72,z)}
@@ -278,6 +301,19 @@ document.querySelectorAll("#levels button").forEach(b=>b.addEventListener("click
 function focusRoom(id){selected=id;currentFloor=({hq:0,brain:1,ig:0,yt:0,finance:1,meeting:2,studio:0,lab:1})[id]||0;document.querySelectorAll("#levels button").forEach(b=>b.classList.toggle("active",Number(b.dataset.floor)===currentFloor));document.querySelectorAll("#rooms button").forEach(b=>b.classList.toggle("active",b.dataset.room===id));let pos={hq:[48,31,55],brain:[0,18,13],ig:[34,11,8],yt:[34,11,22],finance:[34,17,-24],meeting:[-34,25,25],studio:[-34,11,-24],lab:[-34,17,-24]}[id];camera.position.set(...pos);controls.target.set(...({hq:[0,7,0],brain:[0,8,-3],ig:[22,1,0],yt:[22,1,13],finance:[22,7,-13],meeting:[-22,14,13],studio:[-22,1,-13],lab:[-22,7,-13]}[id]));document.getElementById("roomTitle").textContent=roomInfo[id][0];document.getElementById("roomDesc").textContent=roomInfo[id][1]}
 document.querySelectorAll("#rooms button").forEach(b=>b.addEventListener("click",()=>focusRoom(b.dataset.room)));
 document.getElementById("homeView").onclick=()=>focusRoom("hq");
+document.querySelectorAll("[data-staff]").forEach(button=>button.addEventListener("click",()=>{
+  const i=Number(button.dataset.staff), person=executiveStaff[i], model=executiveModels[i];
+  if(!person||!model)return;
+  const p=model.position;
+  camera.position.set(p.x+5,p.y+3,p.z+7);
+  controls.target.set(p.x,p.y+1.1,p.z);
+  document.getElementById("roomTitle").textContent=person.name+' · '+person.role;
+  document.getElementById("roomDesc").textContent=person.desc;
+  document.getElementById("infoTitle").textContent=person.name+' — '+person.role;
+  document.getElementById("infoText").textContent=person.desc;
+  document.getElementById("info").classList.add("show");
+}));
+
 let rotating=false;document.getElementById("rotate").onclick=e=>{rotating=!rotating;e.currentTarget.classList.toggle("active",rotating);controls.autoRotate=rotating;controls.autoRotateSpeed=.65};
 document.getElementById("zoomIn").onclick=()=>{camera.position.multiplyScalar(.86)};
 document.getElementById("zoomOut").onclick=()=>{camera.position.multiplyScalar(1.16)};
