@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#080b12">
-<title>IMPERION AI — Luxury 3D Office</title>
+<title>IMPERION AI — IMPERION AI — Multi-floor Headquarters</title>
 <style>
 :root{--bg:#b9d8ee;--panel:rgba(13,20,30,.86);--line:rgba(213,177,104,.42);--gold:#d8b56d;--gold2:#f7e4b6;--muted:#c3cbd4;--white:#fffaf0}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:linear-gradient(#8fc4e8,#eaf3f7);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}
@@ -14,6 +14,7 @@
 .hud{position:fixed;z-index:5;left:13px;top:calc(env(safe-area-inset-top) + 75px);width:min(215px,58vw);background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;backdrop-filter:blur(14px);box-shadow:0 12px 40px #0006}
 .hud .eyebrow{font-size:9px;letter-spacing:1.5px;color:var(--gold)}.hud h1{font-size:17px;margin:6px 0 4px}.hud p{font-size:10px;color:var(--muted);line-height:1.5}.metrics{display:flex;gap:12px;margin-top:10px}.metric b{display:block;color:var(--gold2);font-size:17px}.metric small{font-size:9px;color:var(--muted)}
 .right{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 80px);z-index:6;display:flex;flex-direction:column;gap:7px}.tool{border:1px solid var(--line);background:#10141dcc;color:var(--white);border-radius:11px;padding:10px 11px;font-size:10px;backdrop-filter:blur(12px);min-width:88px;text-align:left}.tool:active,.tool.active{border-color:var(--gold);background:#3b3020dd}.tool span{color:var(--gold);margin-right:5px}
+.levels{position:fixed;z-index:8;top:calc(env(safe-area-inset-top) + 70px);right:12px;display:flex;gap:5px}.levels button{border:1px solid var(--line);background:#10141ddd;color:var(--white);border-radius:10px;padding:8px 10px;font-size:10px}.levels button.active{background:#5a4727;border-color:var(--gold)}
 .bottom{position:fixed;z-index:5;bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;right:12px;display:flex;gap:7px;overflow-x:auto;padding:2px 0;scrollbar-width:none}.bottom button{white-space:nowrap;border:1px solid var(--line);background:#10141ddd;color:var(--white);border-radius:30px;padding:11px 14px;font-size:10px;backdrop-filter:blur(12px)}.bottom button.active{background:#5a4727;border-color:var(--gold)}
 .hint{position:fixed;z-index:4;bottom:calc(env(safe-area-inset-bottom) + 66px);left:0;right:0;text-align:center;color:#c8c1b1;font-size:10px;text-shadow:0 2px 8px #000}
 .panel{position:fixed;z-index:10;left:13px;right:13px;bottom:calc(env(safe-area-inset-bottom) + 65px);max-width:520px;margin:auto;padding:16px;background:rgba(14,17,24,.96);border:1px solid var(--line);border-radius:17px;backdrop-filter:blur(18px);box-shadow:0 20px 60px #0009;display:none}.panel.show{display:block}.panel h2{font-size:16px;margin-bottom:6px}.panel p{font-size:12px;color:var(--muted);line-height:1.6}.close{float:right;background:none;border:0;color:var(--gold);font-size:20px;padding:0 4px}
@@ -34,13 +35,14 @@ a.back{color:var(--gold2);text-decoration:none;font-size:11px;display:block;marg
 <body>
 <div id="scene"></div>
 
-<button class="walk-toggle" id="walkToggle">🚶 Yurish rejimi</button>
+<button class="walk-toggle" id="walkToggle">🚶 Tashqaridan kirish</button>
 <div class="joystick" id="joystick" aria-label="Yurish boshqaruvi"><div class="joy-knob" id="joyKnob"></div></div>
-<div class="walk-tip" id="walkTip">Chap joystick — penthaus bo‘ylab yurish · Ekranni suring — shahar va ofisga qarash · WASD — kompyuterda</div>
+<div class="walk-tip" id="walkTip">Joystick — yuring · Ekranni suring — atrofga qarang · Lift tugmalari — qavat tanlash · WASD — kompyuterda</div>
 
 <div class="loading" id="loading"><div><strong>IMPERION AI</strong><small>Luxury 3D ofis yuklanmoqda…<br>Internet aloqasi talab qilinadi.</small></div></div>
-<header class="top"><a class="backtop" href="./index.html" aria-label="Orqaga">← <span>Orqaga</span></a><div><div class="brand">IMPERION <span>AI</span></div><div class="sub">PENTHOUSE HEADQUARTERS · TOP FLOOR</div></div><div class="live">● 3D MUHIT</div></header>
-<aside class="hud"><div class="eyebrow">BOSH QAROR MARKAZI</div><h1 id="roomTitle">Bosh ofis</h1><p id="roomDesc">Shaharning yorug‘ panoramasi ustidagi osmono‘par binoning eng yuqori qavatida joylashgan bosh qarorgoh.</p><div class="metrics"><div class="metric"><b>112</b><small>REJADAGI AI</small></div><div class="metric"><b>08</b><small>JAMOA</small></div></div></aside>
+<header class="top"><a class="backtop" href="./index.html" aria-label="Orqaga">← <span>Orqaga</span></a><div><div class="brand">IMPERION <span>AI</span></div><div class="sub">IMPERION AI · EXECUTIVE HEADQUARTERS</div></div><div class="live">● 3D VIRTUAL OFIS</div></header>
+<aside class="hud"><div class="eyebrow">BOSH QAROR MARKAZI</div><h1 id="roomTitle">Bosh ofis</h1><p id="roomDesc">Direktor tashqi maydondan asosiy eshik orqali kiradi, qabulxona va liftlardan foydalanib bo‘limlarni shaxsan tekshiradi.</p><div class="metrics"><div class="metric"><b>08</b><small>ASOSIY AI JAMOA</small></div><div class="metric"><b>03</b><small>OFIS QAVATLARI</small></div></div></aside>
+<div class="levels" id="levels"><button class="active" data-floor="0">1-qavat</button><button data-floor="1">2-qavat</button><button data-floor="2">3-qavat</button></div>
 <div class="right">
 <button class="tool" id="homeView"><span>⌂</span> Umumiy ko‘rinish</button>
 <button class="tool" id="rotate"><span>◌</span> Aylantirish</button>
@@ -49,7 +51,7 @@ a.back{color:var(--gold2);text-decoration:none;font-size:11px;display:block;marg
 </div>
 <div class="hint">Barmoq bilan suring — ofisni aylantiring · Ikki barmoq — masshtab</div>
 <div class="bottom" id="rooms">
-<button class="active" data-room="hq">✦ Bosh ofis</button><button data-room="brain">◈ AI Brain</button><button data-room="ig">◎ Instagram</button><button data-room="yt">▶ YouTube</button><button data-room="finance">◇ Moliya</button><button data-room="meeting">▦ Majlislar zali</button><button data-room="studio">🎬 Studiyalar</button><button data-room="lab">⚙ AI laboratoriya</button>
+<button class="active" data-room="hq">✦ Bosh ofis</button><button data-room="brain">◈ AI Brain</button><button data-room="ig">◎ Instagram</button><button data-room="yt">▶ YouTube</button><button data-room="finance">◇ Moliya</button><button data-room="meeting">▦ Majlislar zali</button><button data-room="studio">🎬 Studiyalar</button><button data-room="lab">⚙ AI laboratoriya</button><button data-staff="0">👩🏻 ATLAS</button><button data-staff="1">👩🏻 LEON</button><button data-staff="2">👩🏻 ORION</button><button data-staff="3">👩🏻 VICTOR</button><button data-staff="4">👩🏻 ZUHRA</button><button data-staff="5">👩🏻 MADINA</button><button data-staff="6">👩🏻 NILUFAR</button><button data-staff="7">👩🏻 SABINA</button>
 </div>
 <div class="panel" id="info"><button class="close" id="closeInfo">×</button><h2 id="infoTitle">Bo‘lim</h2><p id="infoText"></p><a class="back" href="./index.html">← Boshqaruv paneliga qaytish</a></div>
 <script type="importmap">
@@ -60,13 +62,13 @@ import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 const loading=document.getElementById("loading");
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9d4ef);scene.fog=new THREE.Fog(0xd6e9f2,58,145);
-const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);camera.position.set(27,19,31);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,220);camera.position.set(66,38,88);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.getElementById("scene").appendChild(renderer.domElement);
 
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=9;controls.maxDistance=58;controls.maxPolarAngle=Math.PI/2.05;controls.target.set(0,1,0);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=9;controls.maxDistance=110;controls.maxPolarAngle=Math.PI/2.05;controls.target.set(0,7,13);
 
 // First-person walking mode for iPhone and desktop.
-let walkMode=false, yaw=0, pitch=-0.06, joyX=0, joyY=0;
+let walkMode=false, yaw=0, pitch=-0.06, joyX=0, joyY=0, currentFloor=0;
 const walkToggle=document.getElementById("walkToggle");
 const joystick=document.getElementById("joystick");
 const joyKnob=document.getElementById("joyKnob");
@@ -91,10 +93,9 @@ function setWalkMode(on){
   walkTip.classList.toggle("show",on);
   document.querySelectorAll(".right,.bottom,.hud").forEach(el=>el.style.opacity=on?".45":"1");
   if(on){
-    const dir=controls.target.clone().sub(camera.position);
-    yaw=Math.atan2(dir.x,-dir.z);
-    pitch=Math.atan2(dir.y,Math.sqrt(dir.x*dir.x+dir.z*dir.z));
-    camera.position.y=1.7;
+    // Director starts in the forecourt, facing the building entrance.
+    camera.position.set(0,1.7,43); currentFloor=0; yaw=0; pitch=-0.02;
+    document.querySelectorAll("#levels button").forEach(b=>b.classList.toggle("active",Number(b.dataset.floor)===0));
     syncWalkLook();
   }else{
     controls.target.copy(camera.position).add(new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw)).multiplyScalar(5));
@@ -137,169 +138,153 @@ function updateWalk(delta){
   if(keys.w||keys.arrowup)f+=1;if(keys.s||keys.arrowdown)f-=1;
   if(keys.d||keys.arrowright)s+=1;if(keys.a||keys.arrowleft)s-=1;
   const mag=Math.hypot(f,s);if(mag>1){f/=mag;s/=mag}
-  const speed=4.0*delta;
+  const speed=5.0*delta;
   const dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*speed;
   const dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*speed;
-  camera.position.x=Math.max(-19.2,Math.min(19.2,camera.position.x+dx));
-  camera.position.z=Math.max(-13.2,Math.min(13.2,camera.position.z+dz));
-  camera.position.y=1.7;
+  camera.position.x=Math.max(-29.5,Math.min(29.5,camera.position.x+dx));
+  camera.position.z=Math.max(-47,Math.min(19.5,camera.position.z+dz));
+  camera.position.y=[1.7,8.2,14.7][currentFloor];
   syncWalkLook();
 }
 
-scene.add(new THREE.HemisphereLight(0xeaf6ff,0x82745f,2.4));
-const key=new THREE.DirectionalLight(0xfff1d5,3.4);key.position.set(8,15,9);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
-const gold=new THREE.MeshStandardMaterial({color:0xb58b48,metalness:.78,roughness:.25});
-const darkGold=new THREE.MeshStandardMaterial({color:0x574326,metalness:.72,roughness:.32});
-const marble=new THREE.MeshStandardMaterial({color:0x343943,metalness:.28,roughness:.24});
-const wall=new THREE.MeshStandardMaterial({color:0xe2e7e9,metalness:.12,roughness:.42});
-const glass=new THREE.MeshPhysicalMaterial({color:0xb9e0ef,metalness:.08,roughness:.08,transparent:true,opacity:.17,transmission:.45,thickness:.15});
-const black=new THREE.MeshStandardMaterial({color:0x090c12,metalness:.45,roughness:.25});
-const screenMat=new THREE.MeshStandardMaterial({color:0x1c3140,emissive:0x102b39,emissiveIntensity:1.5,metalness:.25,roughness:.2});
-const floor=new THREE.Mesh(new THREE.BoxGeometry(42,.45,30),marble);floor.position.y=-.2;floor.receiveShadow=true;scene.add(floor);
-const grid=new THREE.GridHelper(42,84,0x695331,0x342d22);grid.position.y=-.015;grid.material.transparent=true;grid.material.opacity=.22;scene.add(grid);
-function box(w,h,d,mat,x,y,z,opts={}){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(opts.name)m.userData.name=opts.name;if(opts.desc)m.userData.desc=opts.desc;return m}
-function cyl(rt,rb,h,mat,x,y,z,seg=24){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
-function line(w,h,d,x,y,z){return box(w,h,d,gold,x,y,z)}
-// Architectural perimeter and raised trim.
-box(18,.22,.22,gold,0,0,7);box(18,.22,.22,gold,0,0,-7);box(.22,.22,14,gold,9,0,0);box(.22,.22,14,gold,-9,0,0);
-// Penthouse top-floor glass facade: panoramic daylight city views.
-box(18,5,.18,glass,0,2.5,-6.9);box(.18,5,14,glass,-8.9,2.5,0);box(.18,5,14,glass,8.9,2.5,0);
-// slim champagne mullions in the curtain wall
-for(let x=-8.5;x<=8.5;x+=2.1){box(.055,5,.12,gold,x,2.5,-6.78)}
-for(let z=-6.4;z<=6.4;z+=2.1){box(.12,5,.055,gold,-8.78,2.5,z);box(.12,5,.055,gold,8.78,2.5,z)}
-box(18,.12,.16,gold,0,4.9,-6.78);box(18,.12,.16,gold,0,.12,-6.78);
-// Tall glass partitions, left/right wing separators.
-for(const x of [-3,3]){box(.09,3.1,13,glass,x,1.55,0);box(.12,.12,13,gold,x,3.1,0);box(.12,.12,13,gold,x,0,0)}
-// Decorative ceiling ribs.
-for(let z=-5.8;z<=5.8;z+=2.9){box(17,.12,.13,darkGold,0,4.8,z)}
-// Executive desk.
-box(3.5,.22,1.35,darkGold,0,.95,3.8);box(3.25,.18,1.18,black,0,1.13,3.8);box(.18,.9,.2,gold,-1.45,.45,3.8);box(.18,.9,.2,gold,1.45,.45,3.8);
-box(1.05,.08,.62,screenMat,0,1.55,3.55);box(1.15,.08,.12,gold,0,1.52,3.2);
-cyl(.5,.55,.15,black,0,.1,5.1);cyl(.32,.32,1.05,black,0,.68,5.1);cyl(.58,.58,.18,darkGold,0,1.22,5.1);
-// Executive wall logo plinth and luminous monogram.
-box(4.8,2.3,.18,black,0,2.4,-6.65);box(4.5,.035,.035,gold,0,3.48,-6.52);
-const logoCanvas=document.createElement("canvas");logoCanvas.width=1024;logoCanvas.height=360;const ctx=logoCanvas.getContext("2d");ctx.fillStyle="#f1d79e";ctx.font="bold 100px Arial";ctx.textAlign="center";ctx.fillText("IMPERION",512,155);ctx.fillStyle="#b99555";ctx.font="bold 42px Arial";ctx.fillText("A I   H E A D Q U A R T E R S",512,235);
-const logoTex=new THREE.CanvasTexture(logoCanvas);const logo=new THREE.Mesh(new THREE.PlaneGeometry(4.3,1.5),new THREE.MeshBasicMaterial({map:logoTex,transparent:true}));logo.position.set(0,2.45,-6.52);scene.add(logo);
-// Workstation clusters in department zones.
-function workstation(x,z,team,desc){box(1.5,.13,.85,darkGold,x,.82,z);box(1.42,.1,.78,black,x,.94,z);box(.72,.58,.08,black,x,1.32,z-.22);box(.65,.48,.025,screenMat,x,1.32,z-.165);box(.52,.035,.28,black,x,1.02,z+.1);cyl(.24,.28,.1,black,x,0.45,z+.65);cyl(.12,.12,.78,black,x,.78,z+.65);cyl(.34,.34,.1,darkGold,x,1.18,z+.65);box(.32,.035,.32,black,x,1.24,z+.65);
-const labelCanvas=document.createElement("canvas");labelCanvas.width=512;labelCanvas.height=128;const c=labelCanvas.getContext("2d");c.fillStyle="#ead29e";c.font="bold 48px Arial";c.textAlign="center";c.fillText(team,256,78);const tex=new THREE.CanvasTexture(labelCanvas);const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));spr.scale.set(2.1,.52,1);spr.position.set(x,2.05,z-.1);spr.userData={name:team,desc};scene.add(spr)}
-workstation(-5,-3,"INSTAGRAM 01","Instagram jamoasi: kontent rejalari, dizayn va auditoriya tahlili. 12 ta virtual rol rejalashtirilgan.");
-workstation(-5,0,"INSTAGRAM 02","Instagram jamoasi 02. Har bir kontent egasi tasdig‘idan keyin e’lon qilinadi.");
-workstation(-5,3,"INSTAGRAM 03","Instagram jamoasi 03. 12 ta virtual rol rejalashtirilgan.");
-workstation(-5,5.3,"INSTAGRAM 04","Instagram jamoasi 04. 12 ta virtual rol rejalashtirilgan.");
-workstation(5,-3,"YOUTUBE 01","YouTube jamoasi: ssenariy, montaj, thumbnail va SEO. 13 ta virtual rol rejalashtirilgan.");
-workstation(5,0,"YOUTUBE 02","YouTube jamoasi 02. 13 ta virtual rol rejalashtirilgan.");
-workstation(5,3,"YOUTUBE 03","YouTube jamoasi 03. 13 ta virtual rol rejalashtirilgan.");
-workstation(5,5.3,"YOUTUBE 04","YouTube jamoasi 04. 13 ta virtual rol rejalashtirilgan.");
-// AI Brain centerpiece, glowing rings and core.
-cyl(1.25,1.25,.22,darkGold,0,.16,-1.9,64);cyl(.95,.95,.14,black,0,.34,-1.9,64);
-const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.72,2),new THREE.MeshStandardMaterial({color:0xd8b56d,emissive:0x9a6723,emissiveIntensity:1.4,metalness:.7,roughness:.18}));core.position.set(0,1.45,-1.9);core.castShadow=true;scene.add(core);
-const ring1=new THREE.Mesh(new THREE.TorusGeometry(1.1,.035,12,80),gold);ring1.position.set(0,1.45,-1.9);ring1.rotation.x=Math.PI/2.5;scene.add(ring1);
-const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.35,.022,10,80),gold);ring2.position.set(0,1.45,-1.9);ring2.rotation.y=Math.PI/2.4;scene.add(ring2);
-function pillar(x,z){cyl(.13,.18,3.5,darkGold,x,1.75,z);cyl(.23,.23,.12,gold,x,3.45,z);cyl(.23,.23,.12,gold,x,.08,z)}
-[[-8,-6.2],[8,-6.2],[-8,6.2],[8,6.2]].forEach(p=>pillar(...p));
-// Bright modern city far below the penthouse. Buildings sit beyond the glass facade.
-const cityMats=[0x9bb4c3,0x7896a8,0xc5d2d8,0x6d8797,0xb4c5cc].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.82,metalness:.08}));
-const winMat=new THREE.MeshBasicMaterial({color:0xd6edfa});
-for(let i=0;i<42;i++){
- const side=i%4, a=(i*7.73)%1, h=5+(i*13%19), w=1.8+(i%4)*.55, d=1.8+(i%3)*.6;
- let x,z;if(side===0){x=-34+a*68;z=-24-(i%5)*3}else if(side===1){x=-34+a*68;z=24+(i%5)*3}else if(side===2){x=-28-(i%5)*3;z=-22+a*44}else{x=28+(i%5)*3;z=-22+a*44}
- const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),cityMats[i%cityMats.length]);b.position.set(x,-2.5-h/2,z);b.castShadow=true;scene.add(b);
- for(let yy=0;yy<h-1;yy+=1.7){const strip=new THREE.Mesh(new THREE.BoxGeometry(w*.78,.045,.025),winMat);strip.position.set(x,-2.5-h+yy,z+d/2+.015);scene.add(strip)}
+scene.add(new THREE.HemisphereLight(0xeaf6ff,0x62584b,2.2));
+const sunLight=new THREE.DirectionalLight(0xfff0d3,3.1);sunLight.position.set(-18,28,22);sunLight.castShadow=true;sunLight.shadow.mapSize.set(2048,2048);scene.add(sunLight);
+const gold=new THREE.MeshStandardMaterial({color:0xc6a15e,metalness:.78,roughness:.22});
+const goldDark=new THREE.MeshStandardMaterial({color:0x72552d,metalness:.72,roughness:.3});
+const marble=new THREE.MeshStandardMaterial({color:0x343941,metalness:.22,roughness:.23});
+const cream=new THREE.MeshStandardMaterial({color:0xd9dedc,roughness:.48});
+const glass=new THREE.MeshPhysicalMaterial({color:0xa9d9ec,transparent:true,opacity:.16,roughness:.08,metalness:.08,transmission:.38,thickness:.2,side:THREE.DoubleSide});
+const dark=new THREE.MeshStandardMaterial({color:0x111720,metalness:.45,roughness:.26});
+const wood=new THREE.MeshStandardMaterial({color:0x60452d,roughness:.38,metalness:.12});
+const screenMat=new THREE.MeshStandardMaterial({color:0x183447,emissive:0x0c344c,emissiveIntensity:1.2,metalness:.25,roughness:.2});
+const skinMats=[0xc78f6e,0xe0b08a,0x9b654d,0xf0c7a2,0xb77b5b].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.72}));
+const hairMats=[0x211b18,0x493326,0x17191d,0x75543a].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.88}));
+const suitMats=[0x26384b,0x34343b,0x4b3c31,0x1e4945,0x554052].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.48}));
+function box(w,h,d,mat,x,y,z,meta={}){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(meta.name)m.userData.name=meta.name;if(meta.desc)m.userData.desc=meta.desc;return m}
+function cylinder(r1,r2,h,mat,x,y,z,n=24){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,n),mat);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
+function label(text,x,y,z,w=5){const c=document.createElement('canvas');c.width=768;c.height=180;const g=c.getContext('2d');g.fillStyle='#f1d7a2';g.font='bold 64px Arial';g.textAlign='center';g.fillText(text,384,82);g.fillStyle='#d5e0e6';g.font='30px Arial';g.fillText('IMPERION AI  ·  HEADQUARTERS',384,132);const t=new THREE.CanvasTexture(c);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true}));sp.scale.set(w,1.1,1);sp.position.set(x,y,z);sp.userData={name:text,desc:text+' — alohida ish bo‘limi.'};scene.add(sp)}
+// IMPERION AI TOWER: exterior forecourt, approach, entrance canopy and reception threshold.
+const plazaMat=new THREE.MeshStandardMaterial({color:0xb9c4ca,roughness:.78});
+const facadeMat=new THREE.MeshPhysicalMaterial({color:0x7896a7,metalness:.28,roughness:.16,transparent:true,opacity:.34,transmission:.42,thickness:.3});
+const concrete=new THREE.MeshStandardMaterial({color:0x353b43,roughness:.8});
+const towerBase=box(70,1.1,50,concrete,0,-1.05,0,{name:'IMPERION AI TOWER',desc:'Kompaniyaning asosiy bosh qarorgohi. Asosiy kirish old maydon orqali.'});
+box(90,.45,44,plazaMat,0,-.55,43);
+// Approach path with stone bands and gold guide lines.
+for(let z=24;z<61;z+=5)box(16,.045,.12,goldDark,0,-.30,z);
+box(.12,.05,38,gold, -7.5,-.27,42);box(.12,.05,38,gold,7.5,-.27,42);
+// Tower's visible front elevation and illuminated crown sign.
+box(70,.45,1.1,dark,0,18.5,22.7);
+for(let x=-32;x<=32;x+=8){box(.16,19,.22,goldDark,x,9.1,22.2)}
+box(22,4,.5,dark,0,17.2,23.0,{name:'IMPERION AI',desc:'Bosh qarorgohning asosiy kirish peshtoqi.'});
+label('IMPERION AI',0,17.25,23.32,15);
+// Grand entrance canopy and pillars; central opening remains clear for walking inside.
+box(22,.5,8,dark,0,10.2,27);
+box(22,.12,8,gold,0,10.48,27);
+for(const x of [-10,10]){box(.7,9,.7,cream,x,5.2,29);box(1.1,.22,1.1,gold,x,9.7,29)}
+// Entrance glass doors, side panels and reception vestibule.
+for(const x of [-5.5,5.5])box(.12,5,.2,gold,x,2.5,21.9);
+for(const x of [-2.7,2.7])box(2.5,4.7,.12,facadeMat,x,2.45,22.0);
+box(.12,4.7,.16,gold,0,2.45,22.0);
+box(12,.18,5,marble,0,.05,24.5);
+box(8,1.1,2.2,dark,0,.65,16.5,{name:'RECEPTION',desc:'Asosiy qabulxona. Direktor va mehmonlar shu kirishdan binoga kiradi.'});
+box(7.7,.08,2,gold,0,1.23,16.5);
+label('RECEPTION',0,2.2,15.4,6);
+// 3 connected floors with a large central atrium and open circulation galleries.
+const floorYs=[0,6.5,13];
+for(let f=0;f<3;f++){
+ const y=floorYs[f];box(64,.42,44,marble,0,y-.22,0);
+ // perimeter gold inlay
+ box(63.4,.045,.12,gold,0,y+.015,-21.5);box(63.4,.045,.12,gold,0,y+.015,21.5);box(.12,.045,43,gold,-31.5,y+.015,0);box(.12,.045,43,gold,31.5,y+.015,0);
+ // glass facade around the building, split into tall panels
+ for(let x=-30;x<=30;x+=5){box(.07,5.2,.1,gold,x,y+2.55,-21.7);box(.07,5.2,.1,gold,x,y+2.55,21.7)}
+ box(64,5.2,.16,glass,0,y+2.55,-21.8);box(64,5.2,.16,glass,0,y+2.55,21.8);
+ box(.16,5.2,44,glass,-31.8,y+2.55,0);box(.16,5.2,44,glass,31.8,y+2.55,0);
+ // ceiling ring lights and structural beams
+ for(let x=-24;x<=24;x+=12){box(.16,.16,42,goldDark,x,y+5.05,0)}
+ cylinder(10.2,10.2,.12,goldDark,0,y+5.1,0,64);
+ // balcony railings leave the atrium open in the middle
+ for(let x=-13;x<=13;x+=2.5){box(.06,1.15,.08,gold,x,y+1.1,-11.5);box(.06,1.15,.08,gold,x,y+1.1,11.5)}
+ box(27,.08,.08,gold,0,y+1.1,-11.5);box(27,.08,.08,gold,0,y+1.1,11.5);
 }
-// distant sun glow and soft cloud forms
-const sun=new THREE.Mesh(new THREE.SphereGeometry(3,24,16),new THREE.MeshBasicMaterial({color:0xfff2d3}));sun.position.set(-28,27,-45);scene.add(sun);
+// Atrium void visual: glass lift core, twin stair flights and suspended bridges.
+box(5,19,5,dark,0,8.8,0);box(4.5,18,.08,gold,0,8.8,-2.55);box(3.8,17,.08,screenMat,0,8.8,-2.62);
+for(let f=0;f<2;f++){let y=floorYs[f]+.35;for(let i=0;i<15;i++){box(2.6,.18,.75,wood,-5+i*.18,y+i*.32,8-i*.52);box(2.6,.18,.75,wood,5-i*.18,y+i*.32,8-i*.52)}}
+for(let f=1;f<3;f++){box(26,.28,3.2,marble,0,floorYs[f]-.35,0);box(26,.06,.08,gold,0,floorYs[f]-.18,-1.55);box(26,.06,.08,gold,0,floorYs[f]-.18,1.55)}
+// Lobby feature wall and brand sign.
+box(13,5,.45,dark,0,3.0,-19.9);label('IMPERION AI',0,3.3,-19.55,10);
+// Enclosed room modules on each floor. Each is physically separated with glass walls and a doorway gap.
+function officeRoom(cx,cz,w,d,y,title,subtitle){
+ box(w,.16,d,wood,cx,y+.12,cz);box(w,.1,.12,gold,cx,y+.24,cz-d/2);box(w,.1,.12,gold,cx,y+.24,cz+d/2);
+ const h=3.5,gy=y+1.9;
+ box(.09,h,d,glass,cx-w/2,gy,cz);box(.09,h,d,glass,cx+w/2,gy,cz);
+ box(w*.38,h,.09,glass,cx-w*.31,gy,cz-d/2);box(w*.38,h,.09,glass,cx+w*.31,gy,cz-d/2);box(w,h,.09,glass,cx,gy,cz+d/2);
+ box(w,.08,.1,gold,cx,y+3.72,cz-d/2);label(title,cx,y+4.15,cz-d/2+.1,Math.min(w-1,8));
+ // work benches and display monitors
+ for(let i=0;i<3;i++){const dx=cx-w*.28+i*w*.28;box(2,.13,1,wood,dx,y+.95,cz+.5);box(1.1,.78,.08,dark,dx,y+1.42,cz+.12);box(1.02,.68,.025,screenMat,dx,y+1.42,cz+.17);cylinder(.27,.27,.12,dark,dx,y+.48,cz+1.25);cylinder(.12,.12,.75,dark,dx,y+.82,cz+1.25)}
+ const p=box(.7,1.8,.6,dark,cx+w*.37,y+.9,cz-d*.28,{name:title,desc:subtitle});
+}
+const departments=[
+[-22,-13,15,12,0,'VIDEO PRODUCTION','Video suratga olish, rejissyorlik va kontent ishlab chiqarish.'],[-22,13,15,12,0,'EDITING & DESIGN','Montaj, grafika, thumbnail va dizayn jamoasi.'],[22,-13,15,12,0,'INSTAGRAM TEAMS','To‘rtta Instagram akkaunti uchun alohida jamoalar.'],[22,13,15,12,0,'YOUTUBE TEAMS','To‘rtta YouTube kanali uchun alohida jamoalar.'],
+[-22,-13,15,12,6.5,'AI RESEARCH LAB','AI tajribalari, agentlar va avtomatlashtirish laboratoriyasi.'],[-22,13,15,12,6.5,'ENGINEERING','Dasturlash, platforma va texnik infratuzilma.'],[22,-13,15,12,6.5,'FINANCE & LEGAL','Moliya, xarajatlar, daromad va huquqiy nazorat.'],[22,13,15,12,6.5,'PEOPLE & HR','Xodimlar, ishga qabul qilish va jamoa boshqaruvi.'],
+[-22,-13,15,12,13,'CEO OFFICE','Bosh direktor kabineti va strategik qarorlar.'],[-22,13,15,12,13,'BOARDROOM','Katta majlislar va strategik rejalashtirish.'],[22,-13,15,12,13,'AI BRAIN CENTER','Barcha AI jamoalarini boshqarish markazi.'],[22,13,15,12,13,'CLIENT & PARTNERS','Hamkorlar va mijozlar bilan uchrashuvlar.']
+];
 
-// IMPERION AI — multi-level headquarters atrium and separated department wings.
-// The existing executive/AI core occupies the central atrium; these wings create a genuinely larger office footprint.
-const floorLight=new THREE.MeshStandardMaterial({color:0x9ba9ad,metalness:.16,roughness:.34});
-const wallDark=new THREE.MeshStandardMaterial({color:0x171d25,metalness:.32,roughness:.3});
-const glassBlue=new THREE.MeshPhysicalMaterial({color:0x9bc8d9,transparent:true,opacity:.23,roughness:.08,metalness:.12,transmission:.28});
-const wood=new THREE.MeshStandardMaterial({color:0x60472f,roughness:.42,metalness:.12});
-const whiteStone=new THREE.MeshStandardMaterial({color:0xe1e4e1,roughness:.27,metalness:.12});
-// Wider ground-floor wings, with distinct room zones around a central circulation spine.
-box(12,.34,14,floorLight,-15,.02,0); box(12,.34,14,floorLight,15,.02,0);
-box(12,.34,14,floorLight,-15,5.0,0); box(12,.34,14,floorLight,15,5.0,0);
-box(42,.24,30,wallDark,0,8.25,0);
-// Upper-level perimeter and glass balustrades.
-for(const y of [5.28]){
- for(const x of [-21,21]) box(.12,1.05,30,glassBlue,x,y+.52,0);
- for(const z of [-15,15]) box(42,1.05,.12,glassBlue,0,y+.52,z);
- for(let x=-19;x<=19;x+=3.8){box(.055,1.05,.08,gold,x,y+.52,-14.88);box(.055,1.05,.08,gold,x,y+.52,14.88)}
-}
-// Lift core and twin staircases connecting the levels.
-box(3.4,5.1,3.2,wallDark,0,2.5,10.7);box(3.1,4.8,.08,gold,0,2.5,9.05);
-box(1.1,4.3,.08,screenMat,0,2.5,9.0);
-for(let i=0;i<12;i++){const step=box(2.2,.18,.62,wood,-7+i*.18,.25+i*.34,8-i*.58);step.rotation.z=-.0}
-for(let i=0;i<12;i++){const step=box(2.2,.18,.62,wood,7-i*.18,.25+i*.34,8-i*.58)}
-// Separate glass-walled departments: studios, editing, analytics, HR, finance and boardroom.
-function roomBay(cx,cz,w,d,title,sub,level=0){
- const y=level;
- box(w,.16,d,wood,cx,y+.28,cz);box(w,.12,.12,gold,cx,y+.42,cz-d/2);box(w,.12,.12,gold,cx,y+.42,cz+d/2);
- box(.10,3.15,d,glassBlue,cx-w/2,y+1.98,cz);box(.10,3.15,d,glassBlue,cx+w/2,y+1.98,cz);
- box(w,3.15,.10,glassBlue,cx,y+1.98,cz-d/2);box(w,3.15,.10,glassBlue,cx,y+1.98,cz+d/2);
- box(w,.12,.12,gold,cx,y+3.55,cz-d/2);box(w,.12,.12,gold,cx,y+3.55,cz+d/2);
- const cv=document.createElement('canvas');cv.width=512;cv.height=128;const c=cv.getContext('2d');c.fillStyle='#f1d8a4';c.font='bold 38px Arial';c.textAlign='center';c.fillText(title,256,54);c.fillStyle='#b9c5ce';c.font='22px Arial';c.fillText(sub,256,94);
- const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));sp.scale.set(Math.min(w-1,5.6),1.35,1);sp.position.set(cx,y+3.95,cz-d/2+.2);sp.userData={name:title,desc:sub};scene.add(sp);
-}
-roomBay(-15,-3,9,5.5,'VIDEO STUDIO','Kontent suratga olish va prodakshn');
-roomBay(-15,4,9,5.5,'EDITING SUITE','Montaj, rang va post-prodakshn');
-roomBay(15,-3,9,5.5,'SOCIAL MEDIA','Instagram va YouTube jamoalari');
-roomBay(15,4,9,5.5,'DATA & ANALYTICS','Tahlil, o‘sish va hisobotlar');
-// Upper mezzanine rooms: executive suite, conference room, AI research and finance.
-roomBay(-15,-3,9,5.5,'AI RESEARCH LAB','Model sinovlari va avtomatlashtirish',5.0);
-roomBay(-15,4,9,5.5,'FINANCE OFFICE','Daromad, xarajat va nazorat',5.0);
-roomBay(15,-3,9,5.5,'BOARDROOM','Strategik yig‘ilishlar',5.0);
-roomBay(15,4,9,5.5,'PEOPLE & HR','Xodimlar va jamoa boshqaruvi',5.0);
-// High-end furniture islands in the wings: desks, displays, chairs, sofas and greenery.
-function deskCluster(x,z,accent=0x303b48){
- const top=new THREE.MeshStandardMaterial({color:accent,roughness:.3,metalness:.2});
- box(2.35,.16,1.05,wood,x,.95,z);box(2.18,.08,.92,top,x,1.08,z);
- box(1.05,.72,.08,black,x,1.53,z-.28);box(1.0,.65,.025,screenMat,x,1.53,z-.225);
- box(.72,.045,.3,black,x,1.16,z+.23);
- cyl(.38,.4,.13,black,x,.15,z+.92);cyl(.18,.18,.82,black,x,.58,z+.92);cyl(.42,.42,.13,wood,x,1.02,z+.92);
-}
-for(const [cx,cz] of [[-15,-3],[-15,4],[15,-3],[15,4]]){for(let i=0;i<3;i++)deskCluster(cx-2.4+i*2.4,cz+1.2,i%2?0x3c4855:0x25313c)}
-// Lounge islands and living plants make the floors read as a real corporate headquarters.
-function plant(x,z){cyl(.42,.5,.65,wood,x,.38,z);const leaf=new THREE.MeshStandardMaterial({color:0x2d6b4e,roughness:.8});for(let i=0;i<7;i++){const l=new THREE.Mesh(new THREE.ConeGeometry(.18,1.25,8),leaf);l.position.set(x+Math.cos(i)*.28,1.35,z+Math.sin(i)*.28);l.rotation.z=Math.cos(i)*.25;l.castShadow=true;scene.add(l)}}
-for(const [x,z] of [[-20,-12],[-10,-12],[10,-12],[20,-12],[-20,12],[-10,12],[10,12],[20,12]])plant(x,z);
-function sofa(x,z){box(2.7,.45,1.0,wallDark,x,.48,z);box(2.7,.72,.22,wood,x,.88,z-.4);box(.22,.65,1.0,wood,x-1.24,.72,z);box(.22,.65,1.0,wood,x+1.24,.72,z)}
-sofa(-12,10.5);sofa(12,10.5);
-// Expanded city skyline around the full-width glass office.
-for(let i=0;i<34;i++){const h=9+(i*17%27),x=-58+(i*13.7%116),z=-48-(i%4)*6;const b=new THREE.Mesh(new THREE.BoxGeometry(2.6+(i%3),h,2.8),cityMats[i%cityMats.length]);b.position.set(x,-2.5-h/2,z);scene.add(b)}
+for(const a of departments)officeRoom(...a);
+// IMPERION AI — named executive council (8 core AI employees).
+const executiveStaff = [
+  {name:"ATLAS", role:"Bosh direktor", desc:"Kompaniya strategiyasi, yakuniy qarorlar va barcha bo‘limlar nazorati."},
+  {name:"LEON", role:"Strateg", desc:"Uzoq muddatli strategiya, maqsadlar va biznes rivoji."},
+  {name:"ORION", role:"Analitik", desc:"Ma’lumotlar tahlili, KPI, prognoz va samaradorlik."},
+  {name:"VICTOR", role:"Auditor", desc:"Jarayonlar, xavfsizlik, sifat va ichki nazorat."},
+  {name:"ZUHRA", role:"Kontent menejeri", desc:"Kontent reja, ssenariylar va media ishlab chiqarish."},
+  {name:"MADINA", role:"Marketing rahbari", desc:"Brend, reklama, auditoriya va o‘sish strategiyasi."},
+  {name:"NILUFAR", role:"Texnik direktor", desc:"Platforma, dasturlash, integratsiya va texnik infratuzilma."},
+  {name:"SABINA", role:"Moliyachi", desc:"Budjet, daromad, xarajat va moliyaviy hisobotlar."},
+;
+const executiveModels=[];
+executiveStaff.forEach((person,i)=>{
+  const angle=(Math.PI*2*i)/executiveStaff.length;
+  const x=-22+Math.cos(angle)*5.1;
+  const z=13+Math.sin(angle)*3.8;
+  const model=human(x,z,13.25,i,person.name+' · '+person.role);
+  model.userData.name=person.name+' — '+person.role;
+  model.userData.desc=person.desc;
+  executiveModels.push(model);
+});
 
-// Finance and boardroom accents.
-box(2.2,.16,1.0,darkGold,0,.75,-5.0);box(1.6,.65,.08,black,0,1.2,-5.35);box(1.48,.5,.025,screenMat,0,1.2,-5.29);
-for(let i=0;i<5;i++){cyl(.32,.32,.12,black,-2.5+i*1.25,.12,-5.0);cyl(.2,.2,.72,black,-2.5+i*1.25,.52,-5.0);cyl(.34,.34,.1,darkGold,-2.5+i*1.25,.92,-5.0)}
-// Small stylized human-like AI avatars, no real-person likeness.
-function avatar(x,z,shirt){
- const skin=new THREE.MeshStandardMaterial({color:0xd7ad8a,roughness:.72});
- const suit=new THREE.MeshStandardMaterial({color:shirt,roughness:.48,metalness:.12});
- const pants=new THREE.MeshStandardMaterial({color:0x202733,roughness:.7});
- const shoe=new THREE.MeshStandardMaterial({color:0x11151c,roughness:.42});
- const hairMat=new THREE.MeshStandardMaterial({color:0x29231f,roughness:.9});
- function part(geo,mat,px,py,pz,rx=0,ry=0,rz=0){const m=new THREE.Mesh(geo,mat);m.position.set(x+px,py,z+pz);m.rotation.set(rx,ry,rz);m.castShadow=true;scene.add(m);return m}
- // legs and polished shoes
- part(new THREE.CapsuleGeometry(.105,.48,4,8),pants,-.13,.43,0,0,0,-.04);part(new THREE.CapsuleGeometry(.105,.48,4,8),pants,.13,.43,0,0,0,.04);
- part(new THREE.BoxGeometry(.2,.12,.34),shoe,-.13,.12,.06);part(new THREE.BoxGeometry(.2,.12,.34),shoe,.13,.12,.06);
- // tailored torso, neck, head and hair
- part(new THREE.CapsuleGeometry(.25,.48,5,12),suit,0,1.02,0);
- part(new THREE.CylinderGeometry(.075,.075,.13,12),skin,0,1.38,0);
- part(new THREE.SphereGeometry(.19,24,20),skin,0,1.61,0);
- part(new THREE.SphereGeometry(.195,24,12,0,Math.PI*2,0,Math.PI/2),hairMat,0,1.68,-.012);
- // arms angled naturally at the sides
- part(new THREE.CapsuleGeometry(.075,.38,4,8),suit,-.31,1.02,0,0,0,-.24);part(new THREE.CapsuleGeometry(.075,.38,4,8),suit,.31,1.02,0,0,0,.24);
- part(new THREE.SphereGeometry(.075,12,10),skin,-.4,.77,.015);part(new THREE.SphereGeometry(.075,12,10),skin,.4,.77,.015);
- // eyes, nose, ears and subtle gold lanyard / ID badge
- const eyeMat=new THREE.MeshStandardMaterial({color:0x24201c,roughness:.35});
- part(new THREE.SphereGeometry(.018,10,8),eyeMat,-.065,1.635,.177);part(new THREE.SphereGeometry(.018,10,8),eyeMat,.065,1.635,.177);
- part(new THREE.SphereGeometry(.025,10,8),skin,0,1.59,.185);
- part(new THREE.SphereGeometry(.045,10,8),skin,-.19,1.61,0);part(new THREE.SphereGeometry(.045,10,8),skin,.19,1.61,0);
- part(new THREE.BoxGeometry(.12,.17,.025),gold,.06,1.12,.225);
-}
-avatar(-5, -2,0x39465c);avatar(5,-2,0x54432d);avatar(-5,4.3,0x3b354b);avatar(5,4.3,0x344d4a);
-// Warm spotlights and decorative floor strips.
-for(const [x,z] of [[-6,-5],[6,-5],[-6,5],[6,5]]){const l=new THREE.PointLight(0xf4dba8,12,7,2);l.position.set(x,3.7,z);scene.add(l);cyl(.24,.24,.08,gold,x,4.55,z)}
+// Executive reception, lounge seating and plants distributed across floors.
+function plant(x,z,y){cylinder(.42,.5,.65,wood,x,y+.35,z);const leaf=new THREE.MeshStandardMaterial({color:0x2d6b4e,roughness:.8});for(let i=0;i<8;i++){const l=new THREE.Mesh(new THREE.ConeGeometry(.22,1.5,9),leaf);l.position.set(x+Math.cos(i*Math.PI/4)*.3,y+1.35,z+Math.sin(i*Math.PI/4)*.3);l.rotation.z=Math.cos(i*Math.PI/4)*.22;scene.add(l)}}
+function sofa(x,z,y){box(3,.5,1.1,dark,x,y+.45,z);box(3,.8,.22,wood,x,y+.95,z-.45);box(.22,.7,1.1,wood,x-1.4,y+.72,z);box(.22,.7,1.1,wood,x+1.4,y+.72,z)}
+for(let f=0;f<3;f++){const y=floorYs[f];for(const [x,z] of [[-13,-17],[13,-17],[-13,17],[13,17]])plant(x,z,y);sofa(-8,16,y);sofa(8,16,y)}
+// City skyline visible through panoramic glazing.
+const cityMats=[0x8fa8b8,0x6e899d,0xc4d1d7,0x7895a8,0xa9bdc8].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.8}));
+const winMat=new THREE.MeshBasicMaterial({color:0xdff3ff});
+// Nearby high-rise skyline around the headquarters entrance.
+for(let i=0;i<24;i++){const x=-100+i*8.7,h=18+(i*13%43),z=67+(i%3)*13;box(5.5,h,6,cityMats[i%cityMats.length],x,h/2-.5,z);for(let yy=4;yy<h-2;yy+=3)box(4.5,.08,.08,winMat,x,yy,z-3.04)}
+for(let i=0;i<100;i++){const h=10+(i*17%36),x=-90+(i*23.7%180),z=-58-(i%5)*5;const b=new THREE.Mesh(new THREE.BoxGeometry(3+(i%3),h,3.4),cityMats[i%cityMats.length]);b.position.set(x,-2-h/2,z);scene.add(b);for(let yy=0;yy<h-1;yy+=2.2){const w=new THREE.Mesh(new THREE.BoxGeometry(2,.06,.035),winMat);w.position.set(x,-2-h+yy,z+1.72);scene.add(w)}}
+const sun=new THREE.Mesh(new THREE.SphereGeometry(4,24,18),new THREE.MeshBasicMaterial({color:0xffe8bb}));sun.position.set(-45,32,-68);scene.add(sun);
+// More natural human proportions: tailored clothing, neck, ears, facial planes, hair, eyes and shoes.
+function human(x,z,y,index,role){const skin=skinMats[index%skinMats.length],hair=hairMats[index%hairMats.length],suit=suitMats[index%suitMats.length];const root=new THREE.Group();root.position.set(x,y,z);scene.add(root);
+ function part(geo,mat,px,py,pz,rz=0){const m=new THREE.Mesh(geo,mat);m.position.set(px,py,pz);m.rotation.z=rz;m.castShadow=true;root.add(m);return m}
+ const pants=new THREE.MeshStandardMaterial({color:0x202630,roughness:.7}),shoe=new THREE.MeshStandardMaterial({color:0x10141a,roughness:.35}),white=new THREE.MeshStandardMaterial({color:0xe8e8e4,roughness:.6}),eye=new THREE.MeshStandardMaterial({color:0x241d19,roughness:.4});
+ // legs, shoes, torso and shoulders
+ part(new THREE.CapsuleGeometry(.13,.55,5,12),pants,-.15,.53,0,-.035);part(new THREE.CapsuleGeometry(.13,.55,5,12),pants,.15,.53,0,.035);part(new THREE.BoxGeometry(.25,.13,.42),shoe,-.15,.14,.12);part(new THREE.BoxGeometry(.25,.13,.42),shoe,.15,.14,.12);
+ part(new THREE.CapsuleGeometry(.29,.55,7,16),suit,0,1.3,0);part(new THREE.SphereGeometry(.3,20,14),suit,0,1.58,0);
+ part(new THREE.CylinderGeometry(.09,.1,.18,16),skin,0,1.76,0);part(new THREE.SphereGeometry(.235,32,24),skin,0,2.02,.025);
+ // jaw/chin, ears, nose, eyes, brows, hair cap
+ part(new THREE.SphereGeometry(.07,16,12),skin,0,1.88,.18);part(new THREE.SphereGeometry(.055,12,10),skin,-.235,2.02,0);part(new THREE.SphereGeometry(.055,12,10),skin,.235,2.02,0);
+ part(new THREE.SphereGeometry(.035,12,10),skin,0,1.99,.24);
+ part(new THREE.SphereGeometry(.026,12,10),eye,-.085,2.055,.225);part(new THREE.SphereGeometry(.026,12,10),eye,.085,2.055,.225);
+ part(new THREE.SphereGeometry(.035,16,10),hair,0,2.19,-.015);part(new THREE.SphereGeometry(.22,24,12,0,Math.PI*2,0,Math.PI*.58),hair,0,2.17,0);
+ // shirt collar and tie, arms and hands
+ part(new THREE.ConeGeometry(.09,.2,4),white,-.055,1.66,.17);part(new THREE.ConeGeometry(.09,.2,4),white,.055,1.66,.17);part(new THREE.BoxGeometry(.055,.34,.035),gold,.025,1.43,.28);
+ part(new THREE.CapsuleGeometry(.09,.48,5,10),suit,-.36,1.32,.01,-.22);part(new THREE.CapsuleGeometry(.09,.48,5,10),suit,.36,1.32,.01,.22);part(new THREE.SphereGeometry(.085,12,10),skin,-.43,1.02,.04);part(new THREE.SphereGeometry(.085,12,10),skin,.43,1.02,.04);
+ root.userData={name:role,desc:role+' — IMPERION AI xodimi. Ish joyi va jamoa profili.'};return root;}
+let humanIndex=0;for(const a of departments){const [cx,cz,w,d,y,title]=a;for(let i=0;i<3;i++)human(cx-4+i*4,cz+2.5,y+.25,humanIndex++,title+' xodimi')}
+// Central atrium illuminated AI sculpture and floor-specific digital directory.
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,2),new THREE.MeshStandardMaterial({color:0xd8b56d,emissive:0x8a5b1c,emissiveIntensity:1.1,metalness:.72,roughness:.18}));core.position.set(0,8.3,-3);scene.add(core);
+const ring1=new THREE.Mesh(new THREE.TorusGeometry(2,.055,12,96),gold);ring1.position.copy(core.position);ring1.rotation.x=Math.PI/2.4;scene.add(ring1);const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.5,.035,12,96),gold);ring2.position.copy(core.position);ring2.rotation.y=Math.PI/2.5;scene.add(ring2);
+const floorInfo={hq:['Bosh qarorgoh','Uch qavatli IMPERION AI bosh ofisi va markaziy atrium.'],brain:['AI Brain Center','Barcha AI jamoalari uchun markaziy boshqaruv hududi.'],ig:['Instagram Teams','To‘rtta Instagram akkaunti uchun alohida jamoa zonalari.'],yt:['YouTube Teams','To‘rtta YouTube kanali uchun alohida jamoa zonalari.'],finance:['Finance & Legal','Moliya va huquqiy nazorat bo‘limi.'],meeting:['Boardroom','Strategik yig‘ilishlar zali.'],studio:['Video Production','Video suratga olish va montaj bo‘limlari.'],lab:['AI Research Lab','AI tadqiqot va muhandislik laboratoriyasi.']};
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected="hq";
 const roomInfo={
 studio:["Kontent studiyalari","Katta video suratga olish, montaj va post-prodakshn zonalari."],
@@ -311,9 +296,24 @@ yt:["YouTube bo‘limi","4 ta YouTube jamoasi. Har birida 13 tadan virtual rol r
 finance:["Moliya bo‘limi","Daromad, xarajat va har bir kanal bo‘yicha moliyaviy hisobotlar uchun ajratilgan hudud."],
 meeting:["Majlislar zali","Strategik yig‘ilishlar, AI xodimlar hisobotlari va vazifalarni ko‘rib chiqish uchun xona."]
 };
-function focusRoom(id){selected=id;document.querySelectorAll("#rooms button").forEach(b=>b.classList.toggle("active",b.dataset.room===id));let pos={hq:[27,19,31],brain:[0,9,-.2],ig:[-17,8,2],yt:[17,8,2],finance:[-15,9,4],meeting:[15,9,-3],studio:[-15,8,-3],lab:[-15,9,-3]}[id];camera.position.set(...pos);controls.target.set(...({hq:[0,2,0],brain:[0,1,-1.9],ig:[-15,1,1],yt:[15,1,1],finance:[-15,1,4],meeting:[15,1,-3],studio:[-15,1,-3],lab:[-15,1,-3]}[id]));document.getElementById("roomTitle").textContent=roomInfo[id][0];document.getElementById("roomDesc").textContent=roomInfo[id][1]}
+function setFloor(f){currentFloor=f;document.querySelectorAll("#levels button").forEach(b=>b.classList.toggle("active",Number(b.dataset.floor)===f));if(walkMode){camera.position.y=[1.7,8.2,14.7][f];syncWalkLook()}else{const target=controls.target.clone();target.y=[1.7,8.2,14.7][f];camera.position.y=target.y+12;controls.target.copy(target)}}
+document.querySelectorAll("#levels button").forEach(b=>b.addEventListener("click",()=>setFloor(Number(b.dataset.floor))));
+function focusRoom(id){selected=id;currentFloor=({hq:0,brain:1,ig:0,yt:0,finance:1,meeting:2,studio:0,lab:1})[id]||0;document.querySelectorAll("#levels button").forEach(b=>b.classList.toggle("active",Number(b.dataset.floor)===currentFloor));document.querySelectorAll("#rooms button").forEach(b=>b.classList.toggle("active",b.dataset.room===id));let pos={hq:[48,31,55],brain:[0,18,13],ig:[34,11,8],yt:[34,11,22],finance:[34,17,-24],meeting:[-34,25,25],studio:[-34,11,-24],lab:[-34,17,-24]}[id];camera.position.set(...pos);controls.target.set(...({hq:[0,7,0],brain:[0,8,-3],ig:[22,1,0],yt:[22,1,13],finance:[22,7,-13],meeting:[-22,14,13],studio:[-22,1,-13],lab:[-22,7,-13]}[id]));document.getElementById("roomTitle").textContent=roomInfo[id][0];document.getElementById("roomDesc").textContent=roomInfo[id][1]}
 document.querySelectorAll("#rooms button").forEach(b=>b.addEventListener("click",()=>focusRoom(b.dataset.room)));
 document.getElementById("homeView").onclick=()=>focusRoom("hq");
+document.querySelectorAll("[data-staff]").forEach(button=>button.addEventListener("click",()=>{
+  const i=Number(button.dataset.staff), person=executiveStaff[i], model=executiveModels[i];
+  if(!person||!model)return;
+  const p=model.position;
+  camera.position.set(p.x+5,p.y+3,p.z+7);
+  controls.target.set(p.x,p.y+1.1,p.z);
+  document.getElementById("roomTitle").textContent=person.name+' · '+person.role;
+  document.getElementById("roomDesc").textContent=person.desc;
+  document.getElementById("infoTitle").textContent=person.name+' — '+person.role;
+  document.getElementById("infoText").textContent=person.desc;
+  document.getElementById("info").classList.add("show");
+}));
+
 let rotating=false;document.getElementById("rotate").onclick=e=>{rotating=!rotating;e.currentTarget.classList.toggle("active",rotating);controls.autoRotate=rotating;controls.autoRotateSpeed=.65};
 document.getElementById("zoomIn").onclick=()=>{camera.position.multiplyScalar(.86)};
 document.getElementById("zoomOut").onclick=()=>{camera.position.multiplyScalar(1.16)};

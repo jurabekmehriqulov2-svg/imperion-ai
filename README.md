@@ -1,22 +1,38 @@
-# imperion-ai
-IMPERION AI — Sun’iy intellekt asosidagi raqamli korporatsiya
+# IMPERION AI
 
-## AI Brain — backend tayyorlash
-Backenddagi Brain endpoint OpenAI Responses API bilan ishlashga tayyorlandi.
-Haqiqiy ishlashi uchun serverda `.env` sozlamalari (`OPENAI_API_KEY`, `IMPERION_BRAIN_TOKEN`,
-`OPENAI_MODEL`) va backend hosting kerak. Bu maxfiy qiymatlarni GitHub'ga joylamang.
-GitHub Pages o'zi Python backendni ishga tushirmaydi.
+IMPERION AI — kompaniya boshqaruvi uchun web platforma va 3D virtual bosh ofis.
 
-## Luxury 3D virtual office
-- Open `docs/office3d.html` from the GitHub Pages site.
-- The home dashboard includes a shortcut card to the 3D office.
-- The scene uses Three.js from jsDelivr CDN, so the first load needs an internet connection.
-- Touch-drag rotates the camera; pinch zooms; department buttons move the camera to each zone.
-- This is an interactive 3D prototype. Avatars and departments are visual placeholders; no live AI employees or platform actions are connected yet.
+## Tuzilma
+- `docs/` — GitHub Pages uchun statik boshqaruv paneli va 3D ofis.
+- `office3d.html` — root hosting uchun 3D ofisning aynan shu versiyasi.
+- `frontend/` — Next.js ilovasi.
+- `backend/` — FastAPI API.
+- `database/` — SQL sxema.
 
-## 3D yurish rejimi
-- 3D sahifada `Yurish rejimi` tugmasini bosing.
-- iPhone: chap pastdagi joystick bilan oldinga/orqaga va yon tomonga yuring; ekranning bo'sh joyini surib atrofga qarang.
-- Kompyuter: WASD yoki strelkalar bilan yuring; sichqonchani sahnada surib atrofga qarang.
-- `Ko‘rish rejimi` tugmasi orbital kameraga qaytaradi.
-- Yurish harakati hozircha virtual maketning umumiy chegarasi bilan cheklangan; devor/eshik collision va zinapoya animatsiyasi keyingi iteratsiyada qo‘shiladi.
+## 3D ofis
+`docs/office3d.html` — yagona asosiy 3D ofis sahifasi. Unda 8 nafar virtual AI rahbar/xodim bor:
+ATLAS, LEON, ORION, VICTOR, ZUHRA, MADINA, NILUFAR va SABINA.
+Pastki menyudagi xodim nomini bosib uning 3D modeliga yaqinlashish va vazifasini ko‘rish mumkin.
+
+**Muhim:** 3D personajlar virtual vizual modellar. Ularning nomi va roli qo‘shilgani real vaqtli mustaqil AI agent, ovozli suhbat yoki tashqi akkaunt integratsiyasi allaqachon ishlaydi degani emas. Backend API va tashqi platforma ulanishlari alohida sozlanishi kerak.
+
+## Ishga tushirish
+### Backend
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### GitHub Pages
+GitHub repository sozlamalarida Pages source sifatida `docs/` tanlansa, `docs/index.html` asosiy sahifa bo‘ladi.
+
+## Muhim sozlamalar
+`.env.example` — namunaviy konfiguratsiya. Haqiqiy token va kalitlarni `.env` faylida saqlang; ularni GitHub'ga yuklamang.
