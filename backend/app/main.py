@@ -19,6 +19,7 @@ from app.routers import (
     admin,
     health,
     status,
+    meeting,
 )
 
 app = FastAPI(
@@ -78,3 +79,4 @@ app.include_router(departments.router)
 app.include_router(admin.router)
 app.include_router(health.router)
 app.include_router(status.router)
+app.include_router(meeting.router)
