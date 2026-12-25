@@ -44,6 +44,7 @@ a.back{color:var(--gold2);text-decoration:none;font-size:11px;display:block;marg
 .mc-config{display:flex;gap:6px;padding:6px 0}.mc-config input{min-width:0;flex:1;background:#111923;border:1px solid #ffffff2a;border-radius:9px;color:white;padding:9px;font-size:11px}
 .mc-compose{display:flex;gap:7px;padding:8px 0}.mc-compose textarea{flex:1;min-width:0;resize:none;height:48px;background:#111923;border:1px solid #d8b56d66;border-radius:11px;color:white;padding:12px;font:13px inherit}.mc-compose button{border:0;border-radius:11px;background:#b58b48;color:#17130d;font-weight:900;padding:0 16px}
 .mc-note{color:#aab4c0;font-size:10px;line-height:1.4;padding:4px 0}
+.mc-voice{display:flex;gap:8px;padding:5px 0}.mc-voice button{flex:1;border:1px solid #d8b56d66;border-radius:10px;padding:11px;background:#171d25;color:#f5e8c9;font-weight:800}.mc-voice button.primary{background:#b58b48;color:#17130d}.mc-voice button:disabled{opacity:.45}
 </style>
 <button id="meetingLaunch">🎙 AI KENGASH · CHAT</button>
 <section id="meetingChat" aria-label="AI kengash majlisi">
@@ -55,7 +56,9 @@ a.back{color:var(--gold2);text-decoration:none;font-size:11px;display:block;marg
  <div class="mc-log" id="mcLog"><div class="mc-msg"><b>ATLAS · KENGASH RAISI</b>Assalomu alaykum. Majlis boshlandi. Qanday masalani muhokama qilamiz?</div></div>
  <div class="mc-config"><input id="mcApi" placeholder="Backend manzili (masalan https://api.example.com)"><button id="mcSave" class="tool">Saqlash</button></div>
  <div class="mc-note">Haqiqiy AI javoblari uchun backend manzili va serverda OPENAI_API_KEY sozlangan bo‘lishi kerak. API kalitini bu yerga yozmang.</div>
- <div class="mc-compose"><textarea id="mcInput" placeholder="Direktor, majlisga murojaat qiling…"></textarea><button id="mcSend">YUBORISH</button></div>
+ <div class="mc-voice"><button id="mcVoiceStart" class="primary">🎙 OVOZLI SUHBATNI BOSHLASH</button><button id="mcVoiceStop" disabled>■ YAKUNLASH</button></div>
+ <div class="mc-note" id="mcVoiceStatus">Ovozli suhbat uchun mikrofon ruxsati va backenddagi OPENAI_API_KEY kerak.</div>
+ <div class="mc-compose"><textarea id="mcInput" placeholder="Direktor, majlisga murojaat qiling…" rows="2" enterkeyhint="send" autocapitalize="sentences" autocomplete="off" spellcheck="true"></textarea><button id="mcSend" type="button">YUBORISH</button></div>
 </section>
 
 </head>
@@ -361,21 +364,57 @@ document.getElementById("mcClose").onclick=()=>meetingChat.classList.remove("ope
 document.getElementById("mcSave").onclick=()=>{localStorage.setItem("imperion_api_base",mcApi.value.trim().replace(/\/+$/,""));addMeetingMessage("TIZIM","Backend manzili saqlandi.");};
 document.querySelectorAll("#mcTeam button").forEach(b=>b.onclick=()=>{meetingWho=b.dataset.who;document.querySelectorAll("#mcTeam button").forEach(x=>x.classList.toggle("active",x===b));});
 function addMeetingMessage(name,content,me=false){const el=document.createElement("div");el.className="mc-msg"+(me?" me":"");const title=document.createElement("b");title.textContent=name;el.append(title,document.createTextNode(content));mcLog.appendChild(el);mcLog.scrollTop=mcLog.scrollHeight;}
+let meetingSending=false;
 async function sendMeetingMessage(){
- const input=document.getElementById("mcInput"),message=input.value.trim();if(!message)return;
- input.value="";addMeetingMessage("DIREKTOR",message,true);
- const base=mcApi.value.trim().replace(/\/+$/,"");
- if(!base){addMeetingMessage("TIZIM","AI bilan ulanish uchun yuqoridagi Backend manzili maydoniga FastAPI server manzilini kiriting. API kalitini brauzerga kiritmang.");return;}
+ const input=document.getElementById("mcInput"),sendBtn=document.getElementById("mcSend");
+ const message=input.value.trim();if(!message||meetingSending)return;
+ const base=mcApi.value.trim().replace(/\/+$/ ,"");
+ if(!base){addMeetingMessage("TIZIM","Backend manzilini kiriting va Saqlash tugmasini bosing. API kalitini brauzerga kiritmang.");return;}
+ meetingSending=true;sendBtn.disabled=true;sendBtn.textContent="KUTILMOQDA…";
+ addMeetingMessage("DIREKTOR",message,true);
  const pending=document.createElement("div");pending.className="mc-msg";pending.textContent="Kengash fikr bildirmoqda…";mcLog.appendChild(pending);mcLog.scrollTop=mcLog.scrollHeight;
  try{
-  const r=await fetch(base+"/api/v1/meeting/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,employee:meetingWho,history:meetingHistory.slice(-12)})});
-  const data=await r.json();pending.remove();
-  if(!r.ok)throw new Error(data.detail||"Server xatosi");
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);
+  let r;try{r=await fetch(base+"/api/v1/meeting/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,employee:meetingWho,history:meetingHistory.slice(-12)}),signal:controller.signal});}finally{clearTimeout(timeout);}
+  let data={};try{data=await r.json();}catch(_){throw new Error("Server JSON javob qaytarmadi. Render Logs bo‘limini tekshirish kerak.");}
+  if(!r.ok)throw new Error((data.detail||("HTTP "+r.status))+" ("+r.status+")");
+  pending.remove();
   (data.replies||[]).forEach(x=>addMeetingMessage(x.name,x.text));
   meetingHistory.push({role:"user",content:message},{role:"assistant",content:(data.replies||[]).map(x=>x.name+": "+x.text).join("\n")});
- }catch(e){pending.remove();addMeetingMessage("ULANISH XATOSI",e.message+" — backend manzili va server holatini tekshiring.");}
+  if(input.value.trim()===message)input.value="";
+ }catch(e){pending.remove();addMeetingMessage("XATOLIK",e.name==="AbortError"?"Server 60 soniyada javob bermadi. Render servisi uxlab qolgan bo‘lishi yoki AI so‘rovi sekinlashgan bo‘lishi mumkin. Xabar yozuv maydonida saqlandi.":e.message+". Xabar yozuv maydonida saqlandi.");}
+ finally{meetingSending=false;sendBtn.disabled=false;sendBtn.textContent="YUBORISH";}
 }
+let voicePc=null, voiceStream=null, voiceChannel=null;
+const voiceStart=document.getElementById("mcVoiceStart"), voiceStop=document.getElementById("mcVoiceStop"), voiceStatus=document.getElementById("mcVoiceStatus");
+voiceStart.onclick=async()=>{
+ const base=mcApi.value.trim().replace(/\/+$/ ,"");
+ if(!base){voiceStatus.textContent="Avval backend manzilini kiriting va Saqlash tugmasini bosing.";return;}
+ if(!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection){voiceStatus.textContent="Bu brauzerda WebRTC/mikrofon qo'llab-quvvatlanmaydi. Safari ruxsatlarini tekshiring.";return;}
+ voiceStart.disabled=true;voiceStatus.textContent="Ovozli ulanish tayyorlanmoqda…";
+ try{
+  const tokenRes=await fetch(base+"/api/v1/meeting/voice-token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({employee:meetingWho.toUpperCase()})});
+  const tokenData=await tokenRes.json();if(!tokenRes.ok)throw new Error(tokenData.detail||"Ovozli token olinmadi");
+  voiceStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  voicePc=new RTCPeerConnection();
+  const audioOut=new Audio();audioOut.autoplay=true;audioOut.playsInline=true;
+  voicePc.ontrack=e=>{audioOut.srcObject=e.streams[0];audioOut.play().catch(()=>{});};
+  voiceStream.getTracks().forEach(t=>voicePc.addTrack(t,voiceStream));
+  voiceChannel=voicePc.createDataChannel("oai-events");
+  voiceChannel.onopen=()=>{voiceStatus.textContent="Jonli ovozli aloqa ulandi. Gapirishingiz mumkin.";};
+  voiceChannel.onmessage=e=>{try{const ev=JSON.parse(e.data);if(ev.type==="response.output_audio_transcript.done"&&ev.transcript)addMeetingMessage(meetingWho==="all"?"ATLAS":"AI XODIM",ev.transcript);if(ev.type==="conversation.item.input_audio_transcription.completed"&&ev.transcript)addMeetingMessage("DIREKTOR",ev.transcript,true);}catch(_){}};
+  const offer=await voicePc.createOffer();await voicePc.setLocalDescription(offer);
+  const sdpRes=await fetch("https://api.openai.com/v1/realtime/calls",{method:"POST",headers:{Authorization:"Bearer "+tokenData.value,"Content-Type":"application/sdp"},body:offer.sdp});
+  if(!sdpRes.ok)throw new Error("Realtime ulanish rad etildi: "+(await sdpRes.text()).slice(0,180));
+  await voicePc.setRemoteDescription({type:"answer",sdp:await sdpRes.text()});
+  voiceStop.disabled=false;voiceStatus.textContent="Ulanmoqda… mikrofon faol bo'lgach gapiring.";
+ }catch(e){stopVoice();voiceStatus.textContent="Ovozli aloqa xatosi: "+e.message;}
+};
+function stopVoice(){if(voiceChannel){try{voiceChannel.close()}catch(_){}}if(voicePc){voicePc.close();voicePc=null;}if(voiceStream){voiceStream.getTracks().forEach(t=>t.stop());voiceStream=null;}voiceStop.disabled=true;voiceStart.disabled=false;}
+voiceStop.onclick=()=>{stopVoice();voiceStatus.textContent="Ovozli suhbat yakunlandi.";};
+document.getElementById("mcClose").onclick=()=>{stopVoice();meetingChat.classList.remove("open")};
+
 document.getElementById("mcSend").onclick=sendMeetingMessage;
-document.getElementById("mcInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMeetingMessage();}});
+document.getElementById("mcInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendMeetingMessage();}});
 </script>
 </body></html>
